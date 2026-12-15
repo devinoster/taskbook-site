@@ -294,3 +294,12 @@ footer nav a{min-width:44px}
 button:disabled{cursor:default}
 /* Keep the semicircular paper cuts within the edge at enlarged type sizes. */
 .ticket{overflow:clip}
+
+@media screen and (max-width: 680px) {
+  #s6 ~ .tablewrap table { min-width: 0; width: 100%; table-layout: fixed; }
+  #s6 ~ .tablewrap :is(th,td) { padding: 12px 8px; overflow-wrap: anywhere; }
+  #s6 ~ .tablewrap th:first-child { width: 36%; }
+}
+@media screen {
+  .prose :is(#c5-2 + ol, #s7 + ul) > li > p { margin-block: .625rem 0; }
+}

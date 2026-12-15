@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Taskbook: small tasks, done by students near you</title>
-<meta name="description" content="Laundry, cleaning, errands, a hand with moving. Tasks from $5. Your card is charged when the tasker marks it done. An early pilot in Miami.">
+<title>Taskbook | Students helping students in Miami</title>
+<meta name="description" content="Post a pickup, laundry or moving task, or claim one nearby. See the task price, Taskbook fee and card total. Miami pilot for students 18 and older.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#090C0B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#111B16" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://taskbook.live/">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -15,193 +15,69 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Taskbook">
-<meta property="og:title" content="Taskbook: small tasks, done by students near you">
-<meta property="og:description" content="Laundry, cleaning, errands, a hand with moving. Tasks from $5. Your card is charged when the tasker marks it done. An early pilot in Miami.">
+<meta property="og:title" content="Taskbook | Students helping students in Miami">
+<meta property="og:description" content="Post a pickup, laundry or moving task, or claim one nearby. See the task price, Taskbook fee and card total. Miami pilot for students 18 and older.">
 <meta property="og:url" content="https://taskbook.live/">
 <meta property="og:image" content="https://taskbook.live/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Taskbook. Small tasks. Done by students near you.">
+<meta property="og:image:alt" content="Taskbook. Students helping students with small tasks in Miami.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="img/home-light.png" media="(prefers-color-scheme: light)">
-<link rel="preload" as="image" href="img/home-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="Gabarito.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap">
-<a class="brand" href="./"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><clipPath id="mk1c"><rect width="100" height="100" rx="22.37"/></clipPath><linearGradient id="mk1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2E27"/><stop offset="1" stop-color="#111B16"/></linearGradient></defs><g clip-path="url(#mk1c)"><rect width="100" height="100" fill="url(#mk1g)"/><polyline points="14,42 40,69 84,24" fill="none" stroke="#F6F8F4" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="69" r="17.5" fill="#16231D"/><circle cx="40" cy="69" r="15" fill="#F2C14E"/></g></svg><span>Taskbook</span></a>
-<nav class="nav" aria-label="Main">
-<a class="l" href="#how">How it works</a>
-<a class="l" href="safety/">Safety</a>
-<a class="l" href="support/">Support</a>
-<a class="btn pri sm" href="#join">Ask about access</a>
-</nav>
+<header class="bar"><div class="wrap hdr"><a class="brand" href="./"><img src="favicon.svg" width="38" height="38" alt="">Taskbook</a>
+<nav class="links" aria-label="Main"><a href="#how">How it works</a><a href="#money">Pricing</a><a href="safety/">Safety</a><a href="support/">Support</a></nav>
+<a class="btn topbtn" href="#join">Early access <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+<details class="compact"><summary aria-label="Menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg></summary><nav aria-label="Mobile"><a href="#how">How it works</a><a href="#money">Pricing</a><a href="safety/">Safety</a><a href="support/">Support</a><a href="#join">Early access</a><a href="refunds/">Refunds</a><a href="terms/">Terms</a><a href="privacy/">Privacy</a></nav></details>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap">
-<div class="intro">
-<p class="eyebrow">Early pilot · Miami</p>
-<h1><span class="ln">Small tasks.</span> <span class="ln">Done by students near you.</span></h1>
-<p class="lede">Laundry, cleaning, errands, a hand with moving. Tasks from $5. Post one and a student near you can claim it. Your card is charged when the tasker marks it done.</p>
-<div class="cta"><a class="btn pri" href="#join">Ask about access</a><a class="btn ghost" href="#how">How it works</a></div>
-<p class="fine">Early pilot in Miami, one building at a time. For students 18 or older with a school email.</p>
+<section class="wrap hero" aria-labelledby="title">
+<div class="intro"><p class="eyebrow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Miami pilot <span>·</span> Students 18+</p>
+<h1 id="title">Need a hand <em>between <span>classes?<svg aria-hidden="true" viewBox="0 0 260 18" preserveAspectRatio="none"><path d="M3 14Q112 -3 256 9Q176 8 70 14Q27 18 3 14Z" fill="currentColor"/></svg></span></em></h1>
+<p class="lead">Post a pickup, laundry or moving task for a student nearby. Or claim one that fits your day.</p>
+<p class="trust"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5.5V11c0 5.5 4 9 8.5 11 4.5-2 8.5-5.5 8.5-11V5.5L12 2Zm-4 9 3 3 5-5"/></svg> School email required. Stripe charges your card when the tasker marks the job done.</p>
+<div class="cta"><a class="btn" href="#join">Request access <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="plain" href="#how">See the app <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></div>
 </div>
-<figure class="stagefig"><div class="stage"><div class="phone"><picture><source srcset="img/home-dark.png" media="(prefers-color-scheme: dark)" width="786" height="1704"><img src="img/home-light.png" width="786" height="1704" alt="The Taskbook home screen from the test build: a list of sample tasks, such as laundry and a package pickup, each with its price." fetchpriority="high" decoding="async"></picture></div></div>
-<figcaption>Real app screen from the test build. Sample names and prices.</figcaption></figure>
+<div class="ticket" id="money" aria-label="Sample pricing" role="region">
+<div class="cap"><strong>Sample prices</strong><span>USD</span></div>
+<div class="examples" role="group" aria-label="Choose a price example"><button type="button" aria-pressed="true" disabled data-price="12" data-title="Pick up a package"><svg aria-hidden="true" viewBox="0 0 120 92" fill="none" stroke-linecap="round" stroke-linejoin="round" width="96" height="74"><path d="M21 33 59 17 99 33 62 52Z" fill="#fffdf5"/><path d="M21 34 62 52 60 85 22 67Z" fill="#96d6b4"/><path d="M36 27 48 22 86 38 85 54 78 58 79 42Z" fill="#61b389"/><path d="M21 33Q41 23 59 17L99 33 97 69 60 85 22 67ZM21 33 62 52Q81 40 99 33M62 53 60 85 M37 27l41 16v15l8-4V39L48 22 M30 50l15 7-1 11-14-7Z M34 56l6 3M88 66l1-5m4 3v-5" stroke="#16231d" stroke-width="3.35"/><path d="M12 25l-5-5m13-2-3-9m86 17 6-5m-7 53 8-1M32 80q12 6 23 8" stroke="#255741" stroke-width="2.9"/></svg><span>Pickup</span></button><button type="button" aria-pressed="false" disabled data-price="24" data-title="Do a load of laundry"><svg aria-hidden="true" viewBox="0 0 120 92" fill="none" stroke-linecap="round" stroke-linejoin="round" width="96" height="74"><path d="M17 43Q14 40 22 36L97 34Q105 35 101 45L92 76Q56 86 28 77Z" fill="#fffdf5"/><path d="M23 35Q24 19 39 24Q43 10 58 19L67 34ZM64 33Q72 7 87 23L92 34Z" fill="#96d6b4"/><path d="M48 25q16-7 24 10l-4 15 8 8-29 1 3-12Z" fill="#61b389"/><path d="M23 35Q24 19 39 24Q43 10 58 19M39 24q4 1 5 6M64 30Q76 7 87 23L93 34M46 35L21 36Q12 37 18 45L27 77Q57 86 92 76L102 42Q106 33 97 34L73 35M19 45l29 1m25-1 27-2M33 54l4 16m7-8 2 10m12-8 1 9m11-10-1 9m14-20-4 17M48 33Q47 21 60 25Q75 26 71 44L76 57Q64 60 47 59L50 47ZM54 53l15-1" stroke="#16231d" stroke-width="3.35"/><path d="M9 28l-4-3m9-3-2-7M96 16l4-5m0 14 9-4M21 84l-6 2" stroke="#255741" stroke-width="2.9"/></svg><span>Laundry</span></button><button type="button" aria-pressed="false" disabled data-price="40" data-title="Help carry boxes"><svg aria-hidden="true" viewBox="0 0 120 92" fill="none" stroke-linecap="round" stroke-linejoin="round" width="96" height="74"><path d="M12 50 44 39 73 53 69 83 15 78Z" fill="#fffdf5"/><path d="M65 56 91 48 108 57 104 79 70 83Z" fill="#96d6b4"/><path d="M36 17 63 12 86 20 84 49 62 54 37 45Z" fill="#61b389"/><path d="M12 50 37 42M12 50l32 9 21-7M44 59l-1 23M12 50l3 28 54 5 35-4 4-22-17-9-23 6 1 29M68 54l19 9 21-6M87 63l-1 17M78 52l18 8v9 M36 17l27-5 23 8-2 29-22 5-25-9ZM36 17l27 9 23-6M63 26l-1 28M49 15l27 8-1 13M24 69l11 2m-8-8v6m-3-4 3-3 3 5M45 31l9 3m-9 2 5 2" stroke="#16231d" stroke-width="3.35"/><path d="M22 25l-8-4m11-5-3-7M95 25l9-4M99 33h10M7 82l14 2" stroke="#255741" stroke-width="2.9"/></svg><span>Moving</span></button></div>
+<noscript><p>Sample pickup · $12 task price</p></noscript><div class="receipt" aria-live="polite" aria-atomic="true">
+<p id="example">Pick up a package</p>
+<dl><div><dt>You pay</dt><dd id="total">$14.40</dd></div>
+<div><dt>Tasker gets</dt><dd id="price">$12.00</dd></div><div><dt>Taskbook fee</dt><dd id="fee">$2.40</dd></div></dl></div>
+<div class="tear"></div><p class="terms">The poster sets the price and pays the Taskbook fee on top. Nothing is charged until the tasker marks the job done.</p>
 </div></section>
-
-<section class="sec" id="how" aria-labelledby="how-h"><div class="wrap">
-<h2 id="how-h">How it works</h2>
-<p class="sub">Two sides. Three steps each.</p>
-<div class="sides">
-<div class="side">
-<p class="tag">For posters</p>
-<h3>Need something done?</h3>
-<ol class="steps" role="list">
-<li><div><b>Post it</b><span>Say what, where and when, and set your price. Your card is saved, not charged.</span></div></li>
-<li><div><b>A student can claim it</b><span>We reserve the total on your card. That’s a hold, not a charge. Chat and follow along in the app.</span></div></li>
-<li><div><b>You’re charged when it’s marked done</b><span>The tasker marks it done and your card is charged. You then have 48 hours to confirm or report a problem.</span></div></li>
-</ol>
-</div>
-<div class="side">
-<p class="tag">For taskers</p>
-<h3>Want to earn?</h3>
-<ol class="steps" role="list">
-<li><div><b>Pick a task</b><span>Each task shows its price before you claim it.</span></div></li>
-<li><div><b>Do it</b><span>Sort out the details in the app chat, finish the job, mark it done.</span></div></li>
-<li><div><b>Get your payout</b><span>The poster confirms, or 48 hours pass with no problem reported, and you’re paid. Stripe sends it to your bank. The first payout can take a week or more.</span></div></li>
-</ol>
-</div>
-</div>
+<section id="how" class="how" aria-labelledby="walk"><div class="wrap walkthrough">
+<div class="explain"><p class="eyebrow">How it works</p><h2 id="walk">Follow a $12 pickup.</h2>
+<ol class="steps" role="list"><li><button type="button" disabled data-screen="home" data-alt="Taskbook home with four illustrated tasks, including package pickup." aria-pressed="true" aria-controls="shot"><span class="num">1</span><span class="stepbody"><strong>Choose a task</strong><span>A poster needs a package from the front desk. A nearby student can take the job as the tasker.</span></span></button></li><li><button type="button" disabled data-screen="post" data-alt="The poster sees a $12.00 price plus a $2.40 Taskbook fee, $14.40 in total." aria-pressed="false" aria-controls="shot"><span class="num">2</span><span class="stepbody"><strong>Set the task price</strong><span>The poster sees the $12 price, $2.40 Taskbook fee and $14.40 total. Stripe saves the card. Nothing is held or charged when the task is posted.</span></span></button></li><li><button type="button" disabled data-screen="claim" data-alt="The poster sees who claimed the pickup and the card hold." aria-pressed="false" aria-controls="shot"><span class="num">3</span><span class="stepbody"><strong>A tasker claims it</strong><span>A $14.40 hold goes on the card. It may appear as pending. The two students can now chat in the app.</span></span></button></li><li><button type="button" disabled data-screen="live" data-alt="The pickup is marked Done. The poster sees the charge and can confirm completion." aria-pressed="false" aria-controls="shot"><span class="num">4</span><span class="stepbody"><strong>The tasker marks it done</strong><span>The card is charged $14.40. The poster can now confirm or report a problem within 48 hours.</span></span></button></li><li><button type="button" disabled data-screen="paid" data-alt="Sample card receipt showing $14.40 paid and $12 released to the tasker." aria-pressed="false" aria-controls="shot"><span class="num">5</span><span class="stepbody"><strong>Release the payment</strong><span>Taskbook releases the $12 when the poster confirms or 48 hours after Done with no report, once the tasker’s Stripe account is set up. Stripe then sends it to their bank. The first payout can take a week or more.</span></span></button></li></ol>
+<a class="plain" href="terms/#s5">Full payment terms <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<figure class="preview"><div class="device"><picture><source id="night" srcset="img/home-dark.png" media="(prefers-color-scheme: dark)"><img id="shot" src="img/home-light.png" width="780" height="1688" alt="Taskbook home with four illustrated tasks, including package pickup." decoding="async"></picture></div>
+<figcaption>Sample screens from the test app</figcaption>
+<div class="pager" hidden><button aria-label="Previous screen" type="button"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4l7-7m-7 7 7 7"/></svg></button><span role="status" id="caption">1 of 5 · Choose a task</span><button aria-label="Next screen" type="button"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+<p class="onphone" aria-live="polite"></p><a class="phoneTerms plain" href="terms/#s5">Full payment terms <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></figure>
 </div></section>
-
-<section class="sec" id="screens" aria-labelledby="screens-h"><div class="wrap">
-<h2 id="screens-h">From posted to paid</h2>
-<p class="sub">Real screens from the app’s test build.</p>
-<div class="strip" role="region" aria-label="Four app screens. Scroll sideways to see them all." tabindex="0">
-<figure class="shot"><div class="phone"><picture><source srcset="img/post-dark.png" media="(prefers-color-scheme: dark)" width="786" height="1704"><img src="img/post-light.png" width="786" height="1704" alt="The new task screen: price $24, Taskbook fee $4.80, total $28.80, and the line “Nothing is charged now. Held when someone claims it.”" loading="lazy" decoding="async"></picture></div><figcaption><b>1. Post it</b><span>Price, fee and total, before you post.</span></figcaption></figure>
-<figure class="shot"><div class="phone"><picture><source srcset="img/claim-dark.png" media="(prefers-color-scheme: dark)" width="786" height="1704"><img src="img/claim-light.png" width="786" height="1704" alt="The claim screen for a laundry task, showing the $24 price and a Claim it button." loading="lazy" decoding="async"></picture></div><figcaption><b>2. Claim it</b><span>Taskers see the price first.</span></figcaption></figure>
-<figure class="shot"><div class="phone"><picture><source srcset="img/live-dark.png" media="(prefers-color-scheme: dark)" width="786" height="1704"><img src="img/live-light.png" width="786" height="1704" alt="The live screen: “Maya is on it”, chat, $28.80 held on the card, and Call 911, Report or block, Share status buttons." loading="lazy" decoding="async"></picture></div><figcaption><b>3. Follow it</b><span>Chat, status and safety in one place.</span></figcaption></figure>
-<figure class="shot"><div class="phone"><picture><source srcset="img/paid-dark.png" media="(prefers-color-scheme: dark)" width="786" height="1704"><img src="img/paid-light.png" width="786" height="1704" alt="The paid screen for the tasker, showing $24." loading="lazy" decoding="async"></picture></div><figcaption><b>4. Get paid</b><span>After the poster confirms, or 48 hours with no problem.</span></figcaption></figure>
-</div>
-<p class="note">Captured from Taskbook’s test build. Names, places and prices are samples, and no real money moved.</p>
-</div></section>
-
-<section class="sec" id="money" aria-labelledby="money-h"><div class="wrap">
-<h2 id="money-h">Here is when money moves.</h2>
-<p class="sub">You see the full total before you post.</p>
-<div class="money">
-<ol class="tl" role="list">
-<li><b>You post</b><span>Your card is saved, not charged.</span></li>
-<li><b>A student claims it</b><span>The total is reserved on your card. A hold is not a charge, though your bank app may show it as pending.</span></li>
-<li><b>The tasker marks it done</b><span>Your card is charged. You have 48 hours to confirm or report a problem.</span></li>
-<li><b>You confirm, or 48 hours pass with no problem reported</b><span>The tasker is paid.</span></li>
-</ol>
-<div class="receipt">
-<p class="cap">Example, a $24 laundry task (sample numbers)</p>
-<dl>
-<div class="row total"><dt>You pay</dt><dd>$28.80</dd></div>
-<div class="row"><dt>Tasker gets</dt><dd>$24.00</dd></div>
-<div class="row"><dt>Taskbook fee</dt><dd>$4.80</dd></div>
-</dl>
-<p class="rnote">The poster pays the $28.80. The $24.00 task price is what the tasker is offered.</p>
-</div>
-</div>
-<div class="facts">
-<div><h3>The fee is on top</h3><p>Posters pay a 20% Taskbook fee on top of the price.</p></div>
-<div><h3>If you report a problem</h3><p>A Taskbook person reviews it and decides. It ends one of two ways: a full refund to the poster, or full payment to the tasker. There are no partial refunds.</p></div>
-<div><h3>Payouts run on Stripe</h3><p>Stripe handles payouts and shows its own terms when you set up your payout account.</p></div>
-</div>
-<a class="more" href="refunds/">Read the refund policy</a>
-</div></section>
-
-<section class="sec" id="safety" aria-labelledby="safety-h"><div class="wrap">
-<h2 id="safety-h">Safety, in plain words</h2>
-<p class="sub">What Taskbook does, and what it doesn’t.</p>
-<div class="grid">
-<div class="item"><div class="ico"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2.4"/><circle cx="9" cy="10.8" r="1.9"/><path d="M6.2 15.4c.6-1.2 1.6-1.8 2.8-1.8s2.2.6 2.8 1.8M14.6 10h3.2M14.6 13.4h3.2"/></svg></div><div><h3>School email to sign in</h3><p>Students sign in with a school email and confirm they are 18 or older. That is not an ID check.</p></div></div>
-<div class="item"><div class="ico"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></div><div><h3>Your room stays private</h3><p>Your room number is shown only to the student who claims your task.</p></div></div>
-<div class="item"><div class="ico"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 6.6A2.6 2.6 0 0 1 7.1 4h9.8a2.6 2.6 0 0 1 2.6 2.6v6.8a2.6 2.6 0 0 1-2.6 2.6H10l-4.2 3.6V16a1.6 1.6 0 0 1-1.3-1.6z"/></svg></div><div><h3>Chat happens in the app</h3><p>Chat opens after a task is claimed. Phone numbers and email addresses aren’t sent in chat. Messages that look like payment outside Taskbook get a reminder first.</p></div></div>
-<div class="item"><div class="ico"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 21V4.6"/><path d="M6 5.4c3.2-1.7 5.8 1.7 9 .1 1-.5 2-.8 3-.8v8.4c-1 0-2 .3-3 .8-3.2 1.6-5.8-1.8-9-.1"/></svg></div><div><h3>Report or block anyone</h3><p>From a profile or the chat. Reports go to the Taskbook team, not to the other student.</p></div></div>
-<div class="item"><div class="ico"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></svg></div><div><h3>8 am to midnight</h3><p>For safety, tasks start between 8 am and midnight, Miami time.</p></div></div>
-<div class="item"><div class="ico"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.2M12 7.8h.01"/></svg></div><div><h3>What we don’t do</h3><p>Taskbook does not run background checks. A school email only shows that someone has an email address at that school.</p></div></div>
-</div>
-<p class="alert"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.2 3.8h2.4l1.4 4-1.9 1.3a10 10 0 0 0 5.8 5.8l1.3-1.9 4 1.4v2.4a2 2 0 0 1-2.1 2A14.5 14.5 0 0 1 5.2 5.9a2 2 0 0 1 2-2.1z"/></svg><span><b>In an emergency, call 911 first.</b> Taskbook is not an emergency service.</span></p>
-<a class="more" href="safety/">More on safety</a>
-</div></section>
-
-<section class="sec" id="team" aria-labelledby="team-h"><div class="wrap">
-<div class="team">
-<h2 id="team-h">Who’s building it</h2>
-<div class="teamtxt">
-<p class="lead">I’m Devin Oster, the founder of Taskbook. I’m a student, and I’m building it here in Miami.</p>
-<p>I’m starting small, with students I know.</p>
-<p>Questions, or want to try it early? Write to <a href="mailto:support@taskbook.live">support@taskbook.live</a>.</p>
-</div>
-</div>
-</div></section>
-<section class="sec" id="faq" aria-labelledby="faq-h"><div class="wrap">
-<h2 id="faq-h">Questions</h2>
-<div class="faq">
-<details class="qa"><summary>What is Taskbook?</summary><p>A way for students to hand small jobs to other students: laundry, cleaning, errands, moving help. You post a task, a student near you can claim it, and the money is handled in the app.</p></details>
-<details class="qa"><summary>When am I charged?</summary><p>Posting charges nothing. When a student claims your task, the total is reserved on your card as a hold. You’re charged when the tasker marks the task done, and then you have 48 hours to confirm or report a problem.</p></details>
-<details class="qa"><summary>When do taskers get paid?</summary><p>When the poster confirms, or automatically 48 hours after done if no problem is reported. Stripe then sends the money to your bank. The first payout can take a week or more.</p></details>
-<details class="qa"><summary>What does Taskbook cost?</summary><p>Posters pay a 20% Taskbook fee on top of the task price. You see the full total before you post.</p></details>
-<details class="qa"><summary>What if nobody claims my task?</summary><p>If nobody claims it, nothing is held or charged.</p></details>
-<details class="qa"><summary>What if something goes wrong?</summary><p>Report it in the app within 48 hours of done. A Taskbook person reviews the chat and photos. It ends in a full refund to the poster or full payment to the tasker.</p></details>
-<details class="qa"><summary>What if my tasker doesn’t show up?</summary><p>If the tasker has not started, cancel in the app. We release the hold and nothing is charged. Your bank may take a few days to show it. If the tasker pressed Start but never came, report a problem in the app or write to us, and we decide.</p></details>
-<details class="qa"><summary>What about safety?</summary><p>Students sign in with a school email and confirm they are 18 or older. That is not an ID check, and Taskbook does not run background checks. Keep the chat in the app, meet somewhere safe, and leave if you feel unsafe. You can report or block anyone. In an emergency, call 911 first.</p></details>
-<details class="qa"><summary>Who can use Taskbook?</summary><p>Students 18 or older with a school email. It’s an early pilot in Miami, so there may be few tasks near you at first.</p></details>
-<details class="qa"><summary>Do taskers pay a fee?</summary><p>Taskers do not pay the Taskbook fee. The poster pays it, on top of the price. Stripe handles payouts and shows its own terms when you set up your payout account.</p></details>
-<details class="qa"><summary>What hours can tasks run?</summary><p>For safety, tasks start between 8 am and midnight, Miami time.</p></details>
-<details class="qa"><summary>What can’t I post?</summary><p>No rides, meal swipes, schoolwork, alcohol or drugs, weapons, pet care, vehicle tasks, or anything that needs a license.</p></details>
-</div>
-</div></section>
-
-<section class="sec" id="join" aria-labelledby="join-h"><div class="wrap">
-<div class="band">
-<div>
-<h2 id="join-h">Ask about early access.</h2><p class="sub">We’re starting in Miami, one building at a time.</p>
-<ul class="ticks" role="list">
-<li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.6 7.6"/></svg><span>For students 18 or older with a school email.</span></li>
-<li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.6 7.6"/></svg><span>It’s an early pilot, so there may be few tasks near you at first.</span></li>
-</ul>
-<p class="store"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2.6"/><path d="M10.6 5.6h2.8"/></svg><span><b>iPhone app planned</b>Not on the App Store yet.</span></p>
-</div>
-<div class="form"><p style="overflow-wrap:anywhere">support@taskbook.live</p><a class="btn pri" style="padding:12px;overflow-wrap:anywhere" href="mailto:support@taskbook.live">Email support</a><p class="small">Opens your email app. This doesn’t sign you up.</p></div>
-</div>
-</div></section>
+<section id="safety" class="wrap protections" aria-labelledby="safe">
+<div><p class="eyebrow">Safety &amp; refunds</p><h2 id="safe">What happens if something goes wrong?</h2>
+<p class="aside">In an emergency, call <a href="tel:911">911</a> first. Taskbook is not an emergency service.</p></div>
+<div class="answers">
+<div><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg><div><h3>Report a problem before confirming</h3><p>Open the task and tap Report a problem. A report within 48 hours of Done pauses payment to the tasker.</p></div></div>
+<div><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM2 10h20M6 15h4"/></svg><div><h3>A person reviews the task</h3><p>Our team reviews the chat and photos. After a charge, the outcome is a full refund, including the fee, or full payment to the tasker.</p><a class="plain" href="refunds/">Refunds and cancellations <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+<div><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14c0 2-1 3-3 3h-6l-6 4v-4c-2 0-3-1-3-3V7q0-3 3-3h12q3 0 3 3v7ZM8 9h8m-8 4h5"/></svg><div><h3>Keep the conversation in the app</h3><p>A school email confirms access to that address. We don’t run background checks. Meet in a public place. You can report or block someone in chat or on their profile.</p><a class="plain" href="safety/">Safety guide <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div></div></section>
+<section id="join" class="join" aria-labelledby="early"><div class="wrap invite"><div><p class="eyebrow">Early access · Miami</p><h2 id="early">How would you use Taskbook?</h2>
+<p>Choose a role to open an email request. Send it from your mail app so we can reply about the pilot. This won’t create an account.</p>
+<p class="minor">For students 18+ with a school email. The iPhone app is still in testing. <a href="privacy/#s1">How we use your email</a></p></div>
+<div><div class="inbox"><a href="mailto:support@taskbook.live?subject=Taskbook%20Miami%20%7C%20Poster&amp;body=Hi%20Taskbook%2C%0D%0A%0D%0AI%E2%80%99m%20interested%20in%20posting%20tasks.%20Please%20let%20me%20know%20when%20I%20can%20try%20the%20Miami%20pilot.%0D%0A%0D%0AThanks%21"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16Q22 4.5 22 7v10q0 2.5-2 2.5H4q-2 0-2-2.5V7q0-2.5 2-2.5Zm-1 2 9 7 9-7"/></svg><span>I want to post a task</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="mailto:support@taskbook.live?subject=Taskbook%20Miami%20%7C%20Tasker&amp;body=Hi%20Taskbook%2C%0D%0A%0D%0AI%E2%80%99m%20interested%20in%20claiming%20tasks%20as%20a%20tasker.%20Please%20let%20me%20know%20when%20I%20can%20try%20the%20Miami%20pilot.%0D%0A%0D%0AThanks%21"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16Q22 4.5 22 7v10q0 2.5-2 2.5H4q-2 0-2-2.5V7q0-2.5 2-2.5Zm-1 2 9 7 9-7"/></svg><span>I want to claim a task</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="mailto:support@taskbook.live?subject=Taskbook%20Miami%20%7C%20Both&amp;body=Hi%20Taskbook%2C%0D%0A%0D%0AI%E2%80%99m%20interested%20in%20both%20posting%20and%20claiming%20tasks.%20Please%20let%20me%20know%20when%20I%20can%20try%20the%20Miami%20pilot.%0D%0A%0D%0AThanks%21"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16Q22 4.5 22 7v10q0 2.5-2 2.5H4q-2 0-2-2.5V7q0-2.5 2-2.5Zm-1 2 9 7 9-7"/></svg><span>I want to try both</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><p class="minor">No mail app? Write to <a href="mailto:support@taskbook.live">support@taskbook.live</a> with the subject “Taskbook Miami” and add Poster, Tasker or Both.</p></div></div></section>
+<section class="wrap questions" id="faq" aria-label="Questions and founder"><div id="team"><svg aria-hidden="true" viewBox="0 0 120 92" fill="none" stroke-linecap="round" stroke-linejoin="round" width="96" height="74"><path d="M21 34 67 31 77 78 19 82Z" fill="#fffdf5"/><path d="M67 31l20-5 11 46-21 6Z" fill="#96d6b4"/><path d="M32 49l24-2 2 18-23 3Z" fill="#61b389"/><path d="M21 34 67 31 87 26 98 72 77 78 19 82ZM67 31q8 25 10 47M79 30l6 30 12 12M85 60l-8 17M32 38q-1-25 11-25t12 23M42 32Q44 9 56 10q9-2 11 19M32 49l24-2 2 18-23 3ZM39 57l4 4 8-9" stroke="#16231d" stroke-width="3.35"/><path d="M9 41l-5-3m9-8-3-7M93 19l3-7m3 15 9-3M35 87l23-1" stroke="#255741" stroke-width="2.9"/></svg><h2>From the founder</h2><p>I’m Devin Oster, the founder of Taskbook. I’m a student, and I’m building it here in Miami.</p><p>I’m starting small, with students I know.</p><a class="plain" href="support/">Contact Taskbook <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<div><h2>Common questions</h2><div class="faq"><details><summary>Who can use Taskbook?</summary><p>The Miami pilot is for students 18 or older with a supported school email. We’re starting one building at a time. The iPhone app isn’t on the App Store yet.</p></details><details><summary>How much does a task cost?</summary><p>The poster sets a whole-dollar price from $5 to $150 and pays the Taskbook fee on top. A $12 pickup costs $14.40 in total. <a href="terms/#s5">See the fee rate and payment terms</a>.</p></details><details><summary>What can I post?</summary><p>Examples include laundry, light cleaning, authorized pickups and help carrying boxes. Tasks must start between 8 am and midnight Eastern. <a href="terms/#s7">See the full task rules</a>.</p></details><details><summary>What if no one claims my task?</summary><p>There’s no hold or charge. You can cancel an unclaimed task in the app.</p></details><details><summary>Can I cancel after a claim?</summary><p>Before the tasker starts, cancel in the app to release the hold without a charge. After they start, report a problem instead. <a href="refunds/">Read the cancellation rules</a>.</p></details><details><summary>What if the card charge fails?</summary><p>If the charge fails when the tasker marks the job done, the task goes back to in progress and the app asks the poster to pay. When the payment goes through, the task is marked done and the 48 hours start. <a href="terms/#s5">See the payment terms</a>.</p></details><details><summary>What does a tasker pay?</summary><p>Taskers pay no Taskbook fee and get the full task price. To be paid, a tasker needs a Stripe account. Taskbook releases the payment when the poster confirms, or 48 hours after Done with no report. Stripe then sends it to the tasker’s bank. The first payout can take a week or more. <a href="support/">Get help with payouts</a>.</p></details></div></div></section>
 </main>
-<footer class="foot"><div class="wrap">
-<div class="cols">
-<div class="about">
-<a class="brand" href="./"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><clipPath id="mk2c"><rect width="100" height="100" rx="22.37"/></clipPath><linearGradient id="mk2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2E27"/><stop offset="1" stop-color="#111B16"/></linearGradient></defs><g clip-path="url(#mk2c)"><rect width="100" height="100" fill="url(#mk2g)"/><polyline points="14,42 40,69 84,24" fill="none" stroke="#F6F8F4" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="69" r="17.5" fill="#16231D"/><circle cx="40" cy="69" r="15" fill="#F2C14E"/></g></svg><span>Taskbook</span></a>
-<p>Small tasks, done by students. An early pilot in Miami.</p>
-</div>
-<nav aria-label="Taskbook">
-<p class="h">Taskbook</p>
-<ul role="list">
-<li><a href="#how">How it works</a></li>
-<li><a href="#money">Money</a></li>
-<li><a href="safety/">Safety</a></li>
-<li><a href="support/">Support</a></li>
-<li><a href="#team">Who’s building it</a></li>
-</ul>
-</nav>
-<nav aria-label="Legal">
-<p class="h">Legal</p>
-<ul role="list">
-<li><a href="terms/">Terms</a></li>
-<li><a href="privacy/">Privacy</a></li>
-<li><a href="refunds/">Refunds</a></li>
-</ul>
-</nav>
-</div>
-<div class="legalline">
-<p>© 2026 Taskbook LLC. Taskbook is independent and is not affiliated with or endorsed by any university.</p>
-<p>Payments are handled by Stripe.</p>
-</div>
-</div></footer>
+<footer><div class="wrap"><div class="footgrid"><div><a class="brand" href="./"><img src="favicon.svg" width="38" height="38" alt="">Taskbook</a><p>Taskbook LLC · Florida</p><a href="mailto:support@taskbook.live">support@taskbook.live</a></div>
+<nav aria-label="Product"><b>Taskbook</b><a href="#how">How it works</a><a href="#money">Pricing</a><a href="#team">About</a><a href="#join">Early access</a></nav>
+<nav aria-label="Help"><b>Help</b><a href="support/">Support</a><a href="safety/">Safety</a><a href="support/#report">Report a problem</a></nav>
+<nav aria-label="Policies"><b>Policies</b><a href="refunds/">Refunds</a><a href="terms/">Terms</a><a href="privacy/">Privacy</a></nav></div>
+<p class="legalnote">© 2026 Taskbook LLC. Taskbook is independent and is not affiliated with or endorsed by any university.</p></div></footer>
 </body>
 </html>

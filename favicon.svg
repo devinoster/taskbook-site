@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><clipPath id="rfav"><rect width="100" height="100" rx="22.37"/></clipPath></defs><defs><linearGradient id="gfav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2E27"/><stop offset="1" stop-color="#111B16"/></linearGradient></defs><g clip-path="url(#rfav)"><rect width="100" height="100" fill="url(#gfav)"/><polyline points="14,42 40,69 84,24" fill="none" stroke="#F6F8F4" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="69" r="17.5" fill="#16231D"/><circle cx="40" cy="69" r="15" fill="#F2C14E"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="29" height="29">
+  <!-- Taskbook Tag-Check · D113 · Small master · 4 px dot at 29 px -->
+  <rect width="1024" height="1024" fill="#2F6F55"/>
+  <g transform="translate(-14 14) rotate(-11 512 512)">
+    <polygon points="196,512 340,340 826,340 826,684 340,684" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="112" stroke-linejoin="round"/>
+    <circle cx="312" cy="512" r="70.6206896552" fill="#F2C14E"/>
+    <polyline points="468,520 572,622 748,424" fill="none" stroke="#2F6F55" stroke-width="100" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -11,7 +11,7 @@
  --gap:clamp(1.25rem,5vw,4.5rem);--r:.75rem}
 
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{margin:0;font:1rem/1.55 var(--sans);color:var(--ink);background:var(--page);overflow-wrap:anywhere;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;container-type:inline-size}
 :where(h1,h2,h3,p,ol,ul,dl,figure,dd){margin:0}
 :where(nav,ol,ul){padding:0}
@@ -32,7 +32,7 @@ h2{font-size:clamp(1.75rem,2.8vw,2.375rem);letter-spacing:-.026em}
 h3{font-size:1.125rem;letter-spacing:-.01em;line-height:1.3}
 p{text-wrap:pretty}
 :where(.wrap,.hero,.intro,.explain,.ticket,.answers,.footgrid,nav,.faq,.page,.prose,.legal,.legal>*,.wrap>*,li,.invite>*,.questions>*,.steps span){min-width:0}
-.wrap{width:min(calc(100% - 2 * var(--gap)),72rem);margin-inline:auto}
+.wrap{width:min(calc(100% - 2 * max(var(--gap),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))),72rem);margin-inline:auto}
 .skip{position:absolute;z-index:9;top:-200vh;left:1rem;background:var(--page);color:var(--ink);padding:.75rem 1rem;border:1px solid var(--line);border-radius:var(--r)}
 .skip:focus{top:1rem}
 
@@ -107,7 +107,7 @@ details[open]>summary:after{content:"\2212"}
 .faq .a p{margin:0 0 1rem}
 
 /* Footer */
-footer{border-top:1px solid var(--line);background:var(--soft);padding:3rem 0 2rem;font-size:.9375rem}
+footer{border-top:1px solid var(--line);background:var(--soft);padding:3rem 0 calc(2rem + env(safe-area-inset-bottom,0px));font-size:.9375rem}
 .footgrid{display:grid;gap:2rem;grid-template-columns:1.6fr repeat(3,1fr)}
 .footgrid p{margin:.75rem 0 0;color:var(--ink2)}
 .footgrid>div>a:not(.brand),.big a,.meta a{display:inline-flex;align-items:center;max-width:100%;min-height:44px}
@@ -131,7 +131,7 @@ footer nav a{width:fit-content;min-width:44px}
 .toc-side{position:sticky;top:1rem;max-height:calc(100svh - 2rem);overflow:auto;padding:.25rem}
 .toc .h{font-weight:600;margin-bottom:.4rem;color:var(--muted)}
 .toc ol{list-style:none}
-.toc a{display:flex;min-height:40px;align-items:center;padding:.4rem 0;line-height:1.4;font-size:.9375rem;color:var(--ink2);text-decoration:none}
+.toc a{display:flex;min-height:44px;align-items:center;padding:.4rem 0;line-height:1.4;font-size:.9375rem;color:var(--ink2);text-decoration:none}
 .toc a:hover{color:var(--link);text-decoration:underline}
 .prose{max-width:70ch;font-size:1.0625rem;line-height:1.65}
 .prose :is(h2,h3){margin:2.25rem 0 .85rem}
@@ -746,4 +746,78 @@ h1{letter-spacing:-.02em}
  .dcap{margin-top:1.25rem}
  .dc{font-size:1.0625rem}
  .dc b{width:1.5rem;height:1.5rem;margin-right:.4rem;font-size:.8125rem}
+}
+
+/* ===== v5.2 (Dec 20): iPhone polish. Layout and spacing only: no copy, colour or font changes. ===== */
+/* touch: no grey flash on tap, a quiet press state instead */
+a:active,summary:active,.plain:active{opacity:.72}
+.btn:active{opacity:1}
+/* phone text floor (about 9px at a 320 wide screen) */
+.dsb{font-size:max(9px,.8em)}
+.dmeta,.dlbl,.dwalk,.dhot .dpp{font-size:max(9px,.86em)}
+.dbx,.dempty,.dsub{font-size:max(9px,.88em)}
+.dsm{font-size:max(9px,.84em)}
+/* banner: tall enough (set in demo.js) to cover the first card completely, text centred */
+.dban{display:flex;flex-direction:column;justify-content:center}
+/* status strip: the Claimed tag sits on its own line above the title, so "Card hold $14.40" never wraps */
+.dstrip{display:grid;justify-items:start}
+.dsm{display:contents}
+.dsm>span:first-child{margin-top:.2em}
+.dtag{grid-row:1;margin-bottom:.3em}
+/* pushed screens carry a soft leading edge, like iOS */
+.jv2,.av2,.av3{box-shadow:-.4em 0 1.2em -.2em #16231D24}
+/* map pins outside the phones: 12px minimum */
+.mp{font-size:12px}
+/* legal pages: sticky table of contents uses 100vh where svh is missing */
+@supports not (height:1svh){
+ .compact nav{max-height:75vh}
+ .toc-side{max-height:calc(100vh - 2rem)}
+ .hx{padding-block:2rem 3rem}
+ .steps li{min-height:max(13rem,26vh)}
+ .hwphone{top:calc(50vh - var(--hh) / 2);--pw:clamp(16rem,calc((100vh - 6rem) / 2.17),20.5rem)}
+ .duo{--pw:clamp(12rem,calc((100vh - 22rem) / 2.2),17rem)}
+}
+@container (max-width:57em){
+ .hdr{min-height:3.5rem;padding-block:.375rem}
+}
+@container (max-width:33em){
+ /* hero: tighter rhythm so both phones start on the first screen of a 390 x 844 iPhone */
+ .hx{padding-block:1.25rem 1.75rem}
+ .pill{margin-bottom:1.1rem}
+ .hx .lead{margin-top:1rem}
+ .hx .cta{margin-top:1.5rem}
+ .hx .trust{margin-top:.875rem}
+ .hgrid{row-gap:1.75rem}
+ /* under the phones: caption, controls and note sit closer together */
+ .dcap{margin-top:1rem;padding-inline:.5rem}
+ .ctl{margin-top:.625rem}
+ .demo .cap{margin-top:.25rem}
+ .home section.menu{padding-top:2.5rem}
+ /* pricing timeline: one column, label beside its text */
+ .when{grid-template-columns:minmax(0,1fr);gap:.875rem}
+ .when div{display:grid;grid-template-columns:5.5rem minmax(0,1fr);column-gap:.875rem}
+ .when dt{margin-bottom:0}
+ .mmap{height:13.5rem}
+}
+/* map pins: when the map itself is narrow (it is a container), the three pins step down instead of touching */
+@container (max-width:22.5em){
+ .q1{left:30%;top:6%}.q2{left:6%;top:37%}.q3{right:6%;top:68%}
+}
+@container (max-width:22.5em){
+ .dcap{padding-inline:1rem}
+ .dc{font-size:1rem}
+ .when div{display:block}
+ .when dt{margin-bottom:.2rem}
+}
+@container (max-width:19.99em){
+ .footgrid{gap:1.5rem}
+}
+/* short pages (404, try again, request received): buttons stay on one line and wrap as whole buttons */
+.page .cta{flex-wrap:wrap;gap:.75rem 1.25rem}
+.page .cta .btn,.page .cta .plain{white-space:nowrap}
+.page .cta .ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.page .cta .ghost:hover{background:var(--soft);color:var(--ink)}
+/* footer on phones: columns as wide as their links, so short links stay on one line */
+@container (max-width:33em) and (min-width:20em){
+ .footgrid{grid-template-columns:repeat(3,auto);justify-content:space-between}
 }

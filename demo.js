@@ -1,5 +1,5 @@
 'use strict';
-/* Taskbook v5.1 demo. Hero: two phones side by side (Jordan needs help, Alex earns), one clock.
+/* Taskbook v5.2 demo. Hero: two phones side by side (Jordan needs help, Alex earns), one clock.
    How it works: the v5 single phone, step by step. render(t) is a pure function of film time t (seconds),
    so pausing, seeking, stills and recording all show exactly the same frames.
    Only transform, opacity and visibility change. No timers: a single requestAnimationFrame loop. */
@@ -257,7 +257,7 @@
     const J = side('.dj'), A = side('.da');
     const el = {
       j1: J.s('.jv1'), j2: J.s('.jv2'), j3: J.s('.jv3'), post: J.s('.dpost'), ban: J.s('.dban'),
-      jok: J.s('.dok'), jmoney: J.s('.jv3 .dmoney'), jrc: J.s('.jv3 .drc'),
+      card1: J.s('.jv1 .dcard'), jok: J.s('.dok'), jmoney: J.s('.jv3 .dmoney'), jrc: J.s('.jv3 .drc'),
       a1: A.s('.av1'), a2: A.s('.av2'), a3: A.s('.av3'), sheet: A.s('.dsheet'), claim: A.s('.dclaim'), done: A.s('.ddone'),
       hot: A.s('.dhot'), q1: A.s('.dq1'), ring: A.s('.dring'), m0: A.s('.m0'), m1: A.s('.m1'), others: [...A.scr.querySelectorAll('.dpa:not(.dq1)')],
       kc: A.s('.dkc'), kw: A.s('.dkw'), kwi: A.s('.dkw>span'), amoney: A.s('.av3 .dmoney'), arc: A.s('.av3 .drc'),
@@ -270,10 +270,19 @@
       const g = el => [el.offsetWidth, parseFloat(getComputedStyle(el).rowGap) || 0];
       const hs = s => s.bbs.map(b => b.offsetHeight + g(s.col)[1]);
       const pc = p => [p.offsetLeft + p.offsetWidth / 2, p.offsetTop + p.offsetHeight / 2];
+      /* v5.2: the banner reaches just past the first card, so no row of it peeks out underneath */
+      el.ban.style.minHeight = '';
+      const c1 = at(el.card1, J.scr), c1b = c1[1] + el.card1.offsetHeight / 2;
+      const gap1 = parseFloat(getComputedStyle(el.card1.parentNode).rowGap) || 0;
+      const need = c1b + gap1 * .45 - el.ban.offsetTop;
+      if (need > el.ban.offsetHeight) el.ban.style.minHeight = need.toFixed(1) + 'px';
+      /* v5.2: the chip starts just above the Post button, never on top of it */
+      const from = at(el.post, stage);
+      from[1] -= el.post.offsetHeight / 2 + el.fly.offsetHeight / 2 + 4;
       M = {
         tj: { post: at(el.post, J.scr), ban: at(el.ban, J.scr) },
         ta: { pin: at(el.hot, A.scr), claim: at(el.claim, A.scr), done: at(el.done, A.scr) },
-        from: at(el.post, stage), to: at(el.q1, stage), cj: pc(J.p), ca: pc(A.p),
+        from, to: at(el.q1, stage), cj: pc(J.p), ca: pc(A.p),
         hj: hs(J), ha: hs(A), w: J.p.offsetWidth
       };
       W.clear();
@@ -324,12 +333,16 @@
       /* Jordan: post, banner, chat, receipt */
       pressBtn(el.post, 1.0, 1.12, t, rs);
       const k2 = push(el.j1, el.j2, 6.35, t);
-      const k3 = push(el.j2, el.j3, 11.8, t);
+      /* v5.2: Done is not a tap on Jordan's phone, so the receipt fades in (no half-slid frame):
+         the chat fades out first, then the receipt fades in. Never two screens of text at once */
+      const jo = IOS(seg(t, 11.8, .18)), ji = IOS(seg(t, 11.98, .27));
+      op(el.j2, 1 - jo);
+      tf(el.j3, `scale(${r4(.97 + .03 * ji)})`);
       if (rs) tf(el.j1, 'translateX(0%)');
-      vis(el.j1, k2 < 1 || rs); vis(el.j2, t >= 6.35 && k3 < 1 && !rs); vis(el.j3, t >= 11.8);
-      op(el.j3, fade); op(el.j1, back);
-      const bd = spring(t - 5.05, 12, .72), bu = IOS(seg(t, 6.3, .45));
-      tf(el.ban, `translateY(${r4(-170 + 170 * bd - 180 * bu)}%)`); vis(el.ban, t > 5 && t < 6.9);
+      vis(el.j1, k2 < 1 || rs); vis(el.j2, t >= 6.35 && jo < 1 && !rs); vis(el.j3, t >= 11.98);
+      op(el.j3, fade * ji); op(el.j1, back);
+      const bd = spring(t - 5.0, 12, .72), bu = IOS(seg(t, 6.3, .45));   // v5.2: 0.05 s earlier, the taller banner lands with Claimed
+      tf(el.ban, `translateY(${r4(-170 + 170 * bd - 180 * bu)}%)`); vis(el.ban, t > 4.98 && t < 6.9);
       chat(J, M.hj, t);
       tf(el.jok, `scale(${r4(spring(t - 12.15, 13, .62))})`);
       op(el.jmoney, seg(t, 12.3, .2)); tf(el.jmoney, `scale(${r4(.88 + .12 * spring(t - 12.3, 13, .62))})`);
@@ -367,13 +380,13 @@
 
       /* the task travels from Jordan's Post button to the Thesis pin on Alex's map */
       let fo = 0, fx = 0, fy = 0, fs = 1;
-      if (t > 1.2 && t < 2.8) {
-        const e = INOUT(seg(t, 1.45, 1.05)), land = IOS(seg(t, 2.42, .25));
+      if (t > 1.34 && t < 2.8) {   // v5.2: leaves once Posted shows, from above the button
+        const e = INOUT(seg(t, 1.5, 1.0)), land = IOS(seg(t, 2.42, .25));
         const p0 = scaled(M.from, M.cj, sj), p1 = scaled(M.to, M.ca, sa);
         const arc = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) * .22 * Math.sin(Math.PI * e);
         fx = p0[0] + (p1[0] - p0[0]) * e; fy = p0[1] + (p1[1] - p0[1]) * e - arc;
-        fo = seg(t, 1.22, .12) * (1 - land);
-        fs = (.55 + .45 * spring(t - 1.22, 14, .7)) * (1 - .65 * land);
+        fo = seg(t, 1.34, .12) * (1 - land);
+        fs = (.55 + .45 * spring(t - 1.34, 14, .7)) * (1 - .65 * land);
       }
       op(el.fly, fo); vis(el.fly, fo > 0);
       tf(el.fly, `translate(${r4(fx)}px,${r4(fy)}px) translate(-50%,-50%) scale(${r4(fs)})`);
@@ -419,7 +432,7 @@
   function wake() { if (!raf && (heroRuns() || howRuns())) { prev = null; raf = requestAnimationFrame(tick); } }
 
   function setMode() {
-    pauseBtn.hidden = RM.matches;
+    if (pauseBtn) pauseBtn.hidden = RM.matches;
     if (RM.matches) {
       show(DSTILL);
       if (howFilm && W.step >= 0) { W.t = W.end = HOW[W.step][1]; howFilm.render(W.t); }
@@ -427,7 +440,7 @@
     wake();
   }
 
-  pauseBtn.addEventListener('click', () => {
+  if (pauseBtn) pauseBtn.addEventListener('click', () => {
     H.paused = !H.paused;
     hero.classList.toggle('paused', H.paused);
     pauseBtn.setAttribute('aria-label', H.paused ? 'Play the example' : 'Pause the example');

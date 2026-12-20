@@ -1,6 +1,7 @@
 'use strict';
 (() => {
   const menu = document.querySelector('.compact');
+  if (!menu) return;   // v5.2: no menu on this page, nothing to wire
   const close = () => { menu.open = false; };
   document.addEventListener('click', e => {
     if (menu.open && (!menu.contains(e.target) || e.target.closest('a'))) close();

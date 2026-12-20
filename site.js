@@ -14,21 +14,6 @@
       menu.querySelector('summary').focus();
     }
   });
-  const byId = id => document.getElementById(id);
-  if (!byId('money')) return;
-  const samples = [...document.querySelectorAll('[data-price]')];
-  const money = cents => '$' + (cents / 100).toFixed(2);
-  samples.forEach(item => item.addEventListener('click', () => {
-    const amount = Number(item.dataset.price) * 100;
-    const fee = amount / 5;
-    samples.forEach(s => s.setAttribute('aria-pressed', String(item === s)));
-    byId('example').textContent = item.dataset.title;
-    byId('price').textContent = money(amount);
-    byId('fee').textContent = money(fee);
-    byId('total').textContent = money(amount + fee);
-  }));
-  samples.forEach(item => item.disabled = false);
-  // v4: How it works steps are driven by demo.js (pinned scroll story)
 })();
 (() => {
   const form = document.querySelector('#signup');
@@ -94,9 +79,4 @@
       for (const field of controls) field.disabled = false;
     }
   });
-  const receipt = one('.receipt');
-  one('.examples').addEventListener('click', e => {
-    if(e.target.closest('button')) receipt.classList.add('fresh');
-  });
-  receipt.addEventListener('animationend', () => receipt.classList.remove('fresh'));
 })();

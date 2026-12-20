@@ -27,27 +27,8 @@
     byId('fee').textContent = money(fee);
     byId('total').textContent = money(amount + fee);
   }));
-  const steps = [...document.querySelectorAll('[data-screen]')];
-  const pager = document.querySelector('.pager');
-  const phone = document.querySelector('.onphone');
-  let current = 0;
-  function show(index) {
-    current = (index + steps.length) % steps.length;
-    const step = steps[current];
-    const file = 'img/' + step.dataset.screen;
-    steps.forEach(s => s.setAttribute('aria-pressed', String(s === step)));
-    byId('night').srcset = file + '-dark.webp';
-    byId('shot').src = file + '-light.webp';
-    byId('shot').alt = step.dataset.alt;
-    byId('caption').textContent = (current + 1) + ' of ' + steps.length + ' · ' + step.querySelector('strong').textContent;
-    phone.textContent = step.querySelector('.stepbody span').textContent;
-  }
-  steps.forEach((step,i) => step.addEventListener('click', () => show(i)));
-  pager.querySelectorAll('button').forEach((btn,i) => btn.addEventListener('click', () => show(current + (i ? 1 : -1))));
-  [...samples, ...steps].forEach(item => item.disabled = false);
-  show(0);
-  pager.hidden = false;
-  byId('how').classList.add('tour');
+  samples.forEach(item => item.disabled = false);
+  // v4: How it works steps are driven by demo.js (pinned scroll story)
 })();
 (() => {
   const form = document.querySelector('#signup');
@@ -111,21 +92,6 @@
       btn.textContent = 'Request access';
       btn.removeAttribute('aria-busy');
       for (const field of controls) field.disabled = false;
-    }
-  });
-  let drag;
-  const screen = one('.device');
-  screen.addEventListener('pointerdown', e => {
-    drag = e.isPrimary && e.button === 0 ? {x:e.clientX,y:e.clientY,id:e.pointerId} : null;
-    if(drag) screen.setPointerCapture(drag.id);
-  });
-  screen.addEventListener('pointercancel', () => drag = null);
-  screen.addEventListener('pointerup', e => {
-    if (!drag || drag.id !== e.pointerId) return;
-    const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
-    drag=null;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > 1.5*Math.abs(dy)) {
-      one(dx < 0 ? '.pager button:last-of-type' : '.pager button:first-of-type').click();
     }
   });
   const receipt = one('.receipt');

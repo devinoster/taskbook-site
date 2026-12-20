@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="29" height="29">
-  <!-- Taskbook Tag-Check · D113 · Small master · 4 px dot at 29 px -->
+  <!-- Taskbook Tag-Check · D113 shape · D156 colors (moss #2F6F55, white) -->
   <rect width="1024" height="1024" fill="#2F6F55"/>
   <g transform="translate(-14 14) rotate(-11 512 512)">
     <polygon points="196,512 340,340 826,340 826,684 340,684" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="112" stroke-linejoin="round"/>
-    <circle cx="312" cy="512" r="70.6206896552" fill="#F2C14E"/>
+    <circle cx="312" cy="512" r="70.6206896552" fill="#2F6F55"/>
     <polyline points="468,520 572,622 748,424" fill="none" stroke="#2F6F55" stroke-width="100" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

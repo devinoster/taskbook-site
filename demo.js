@@ -1,8 +1,6 @@
 'use strict';
 /* Taskbook v5.2 demo. Hero: two phones side by side (Jordan needs help, Alex earns), one clock.
-   How it works: the v5 single phone, step by step. render(t) is a pure function of film time t (seconds),
-   so pausing, seeking, stills and recording all show exactly the same frames.
-   Only transform, opacity and visibility change. No timers: a single requestAnimationFrame loop. */
+   One animation clock for playback, pausing and reduced motion. */
 (() => {
   const hero = document.querySelector('.demo');
   if (!hero) return;
@@ -67,174 +65,13 @@
     return [x + node.offsetWidth / 2, y + node.offsetHeight / 2];
   }
 
-  /* ---------- How it works: the v5 single-phone film (timeline in seconds) ---------- */
-  const L = 16.55;
-  const SW = [ // app switches: J = Jordan (posting), A = Alex (earning)
-    { at: 2.40, d: .85, to: 'A' },
-    { at: 6.55, d: .85, to: 'J' },
-    { at: 12.10, d: .85, to: 'A' },
-    { at: 15.70, d: .85, to: 'J' }
-  ];
-  const TAPS = [['pb', .70], ['claim', 5.35]];
-  const BUBBLES = [9.85, 10.25, 10.65, 11.05];
-
-  function sides(t) {
-    let cur = 'J';
-    for (const s of SW) {
-      if (t >= s.at + s.d) { cur = s.to; continue; }
-      if (t >= s.at) {
-        const p = INOUT(seg(t, s.at, s.d)), dip = 1 - .09 * Math.sin(Math.PI * p);
-        const toA = s.to === 'A', x = 106 * p;
-        return {
-          j: [toA ? -x : -106 + x, dip], a: [toA ? 106 - x : x, dip],
-          jv: true, av: true, f: toA ? p : 1 - p
-        };
-      }
-      break;
-    }
-    return cur === 'J'
-      ? { j: [0, 1], a: [106, 1], jv: true, av: false, f: 0 }
-      : { j: [-106, 1], a: [0, 1], jv: false, av: true, f: 1 };
-  }
-
-  function Film(scr) {
-    const q = s => scr.querySelector(s), qa = s => [...scr.querySelectorAll(s)];
-    const el = {
-      J: q('.ja'), A: q('.aa'), j1: q('.j1'), j2: q('.j2'), a0: q('.a0'), a3: q('.a3'),
-      pb: q('.pb'), chips: [q('.c0'), q('.c1'), q('.c2')],
-      tkb: qa('.tl .tk b'), tks: qa('.tl .tk svg'), lns: qa('.tl .ln'),
-      pre: q('.pre'), post: q('.slot .post'), h0: qa('.slot .h0'), h1: qa('.slot .h1'),
-      empty: q('.empty'), col: q('.col'), bbs: qa('.bb'), banner: q('.banner'),
-      p1: q('.p1'), ring: q('.p1 .ring'), n0: q('.p1 .n0'), n1: q('.p1 .n1'), others: qa('.pin:not(.p1)'),
-      sheet: q('.esheet'), claim: q('.claim'), k1: q('.k1'), k1s: q('.k1 svg'),
-      keep: q('.keep'), kc: q('.kc'), kw: q('.kw'), kwi: q('.kw>span'),
-      amt: q('.amt'), abg: q('.abg'), cur: q('.cur'), d1: q('.d1'), d2: q('.d2'), tap: q('.tap')
-    };
-    const last = new Map();
-    function set(node, prop, val) {
-      if (!node) return;
-      let m = last.get(node);
-      if (!m) last.set(node, m = {});
-      if (m[prop] === val) return;
-      m[prop] = val;
-      node.style[prop] = val;
-    }
-    const tf = (n, v) => set(n, 'transform', v);
-    const op = (n, v) => set(n, 'opacity', String(r4(clamp(v))));
-    const vis = (n, on) => set(n, 'visibility', on ? 'visible' : 'hidden');
-
-    /* layout reads happen only here, on load and on resize, never per frame */
-    let M = null;
-    function measure() {
-      const at = node => {
-        let x = 0, y = 0, n = node;
-        while (n && n !== scr) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
-        return [x + node.offsetWidth / 2, y + node.offsetHeight / 2];
-      };
-      const gap = parseFloat(getComputedStyle(el.col).rowGap) || 0;
-      M = {
-        tap: { pb: at(el.pb), claim: at(el.claim) },
-        bh: el.bbs.map(b => b.offsetHeight + gap),
-        dw: el.d1.parentNode.offsetWidth
-      };
-      last.clear();
-    }
-
-    function render(t) {
-      if (!M || !M.dw) measure();
-      t = ((t % L) + L) % L;
-      const s = sides(t);
-      tf(el.J, `translateX(${r4(s.j[0])}%) scale(${r4(s.j[1])})`); vis(el.J, s.jv);
-      tf(el.A, `translateX(${r4(s.a[0])}%) scale(${r4(s.a[1])})`); vis(el.A, s.av);
-
-      /* Jordan: post, push to the task, claim, chat, done */
-      const wrap = t >= 15;
-      const push = wrap ? 0 : IOS(seg(t, 1.10, .62));
-      tf(el.j1, `translateX(${r4(-30 * push)}%)`); vis(el.j1, push < 1);
-      tf(el.j2, `translateX(${r4(100 * (1 - push))}%)`); vis(el.j2, !wrap && t >= 1.10);
-      tf(el.pb, `scale(${r4(1 - .035 * press(t, .70))})`);
-      const ch1 = IOS(seg(t, 9.10, .35)), ch2 = IOS(seg(t, 11.45, .35));
-      [1 - ch1, ch1 * (1 - ch2), ch2].forEach((v, i) => {
-        op(el.chips[i], v); tf(el.chips[i], `scale(${r4(.9 + .1 * v)})`);
-      });
-      [1.62, 9.25, 11.55].forEach((a, i) => {
-        const k = spring(t - a);
-        tf(el.tkb[i], `scale(${r4(k)})`);
-        op(el.tks[i], seg(t, a + .05, .15)); tf(el.tks[i], `scale(${r4(.5 + .5 * k)})`);
-      });
-      tf(el.lns[0], `scaleX(${r4(IOS(seg(t, 9.0, .4)))})`);
-      tf(el.lns[1], `scaleX(${r4(IOS(seg(t, 11.3, .4)))})`);
-      const rv = IOS(seg(t, 9.10, .5));
-      op(el.pre, 1 - rv); op(el.post, rv); tf(el.post, `translateY(${r4((1 - rv) * .6)}em)`);
-      const hd = IOS(seg(t, 11.55, .35));
-      el.h0.forEach(n => op(n, 1 - hd)); el.h1.forEach(n => op(n, hd));
-      op(el.empty, 1 - IOS(seg(t, 9.10, .3)));
-      let lift = 0;
-      el.bbs.forEach((b, i) => {
-        const a = BUBBLES[i], k = spring(t - a, 16, .78);
-        op(b, seg(t, a, .18));
-        tf(b, `translateY(${r4((1 - k) * .45)}em) scale(${r4(.88 + .12 * k)})`);
-        lift += (1 - IOS(seg(t, a, .42))) * M.bh[i];
-      });
-      tf(el.col, `translateY(${r4(lift)}px)`);
-      const bd = spring(t - 7.55, 12, .72), bu = IOS(seg(t, 8.90, .5));
-      tf(el.banner, `translateY(${r4(-170 + 170 * bd - 175 * bu)}%)`);
-      vis(el.banner, t > 7.5 && t < 9.5);
-
-      /* Alex: the map, the sheet, the claim, then the money */
-      const money = t >= 9;
-      vis(el.a0, !money); vis(el.a3, money); op(el.abg, money ? 1 : 0);
-      let ring = 0, rs = 1;
-      for (const a of [3.40, 4.25]) {
-        const k = seg(t, a, .95);
-        if (k > 0 && k < 1) { ring = .5 * (1 - k); rs = 1 + 1.9 * OUT(k); }
-      }
-      op(el.ring, ring); tf(el.ring, `scale(${r4(rs)})`);
-      const lf = spring(t - 3.40, 12, .7);
-      tf(el.p1, `translate(-50%,calc(-100% - .85em)) translateY(${r4(-.3 * lf)}em) scale(${r4(1 + .07 * lf)})`);
-      const ns = IOS(seg(t, 3.55, .45));
-      op(el.n0, 1 - ns); tf(el.n0, `translateY(${r4(-.6 * ns)}em)`);
-      op(el.n1, ns); tf(el.n1, `translateY(${r4(.6 * (1 - ns))}em)`);
-      const sp = IOS(seg(t, 4.20, .65));
-      tf(el.sheet, `translateY(${r4(105 * (1 - sp))}%)`);
-      el.others.forEach(n => op(n, 1 - .5 * sp));
-      tf(el.claim, `scale(${r4(1 - .035 * press(t, 5.35))})`);
-      const cl = IOS(seg(t, 5.47, .3));
-      op(el.k1, cl); tf(el.k1s, `scale(${r4(.4 + .6 * spring(t - 5.5))})`);
-
-      const kc = spring(t - 13.05, 13, .62);
-      tf(el.kc, `scale(${r4(kc)})`);
-      const w = IOS(seg(t, 13.3, .5));
-      tf(el.kw, `translateX(${r4(-(1 - w) * 100)}%)`); tf(el.kwi, `translateX(${r4((1 - w) * 100)}%)`);
-      const v = 12 * OUT(seg(t, 13.2, 1.25)), r1 = clamp(v - 9);
-      tf(el.d2, `translateY(${r4(-v)}em)`); tf(el.d1, `translateY(${r4(-r1)}em)`);
-      const gapx = (1 - IOS(r1)) * M.dw;
-      tf(el.cur, `translateX(${r4(gapx)}px)`); tf(el.amt, `translateX(${r4(-gapx / 2)}px)`);
-      tf(el.keep, `scale(${r4(1 + .018 * Math.sin(Math.PI * seg(t, 14.25, .55)))})`);
-
-      /* the finger */
-      let to = 0, ts = 1, tx = 0, ty = 0;
-      for (const [k, a] of TAPS) {
-        if (t > a - .25 && t < a + .5) {
-          [tx, ty] = M.tap[k];
-          to = t < a ? IOS(seg(t, a - .25, .2)) * .9 : .9 * (1 - IOS(seg(t, a + .12, .3)));
-          ts = t < a ? 1.25 - .25 * IOS(seg(t, a - .25, .25)) : 1 - .15 * press(t, a) + .15 * seg(t, a + .12, .3);
-        }
-      }
-      op(el.tap, to); tf(el.tap, `translate(${r4(tx)}px,${r4(ty)}px) scale(${r4(ts)})`);
-
-    }
-    return { render, measure };
-  }
-
-
   /* ---------- Hero: two phones, one story (timeline in seconds) ---------- */
   const DL = 16;
   const STEP = [0, 3.0, 7.0, 11.0];          // captions 1-4
   const FILL = [3.0, 7.0, 11.0, 13.9];       // when each progress bar is full
   const RESET = 15.45;                        // both screens fade back to the start
   const DSTILL = 14.6;                        // reduced motion: the Done beat, both phones
-  /* who acts: one phone at a time, the other dims a little. b = both (the Done beat) */
+  /* who acts: one phone at a time, the other shrinks a little. b = both (the Done beat) */
   const ACT = [[2.6, 'a'], [5.0, 'j'], [7.0, 'a'], [8.75, 'j'], [9.85, 'a'], [11.7, 'j'], [12.75, 'a'], [13.9, 'b'], [RESET, 'j']];
   const BB = [7.9, 9.05, 10.15];              // chat: Alex, Jordan, Alex. Each bubble lands on both phones at once
   const TJ = [['post', 1.0], ['ban', 6.2]], TA = [['pin', 3.35], ['claim', 4.85], ['done', 11.45]];
@@ -327,8 +164,8 @@
       const rs = t >= RESET, fade = 1 - IOS(seg(t, RESET, .3)), back = rs ? IOS(seg(t, RESET + .2, .3)) : 1;   // out, then the start screens in: never two screens of text on top of each other
       /* which phone acts */
       const lj = level(t, 'j'), la = level(t, 'a'), sj = .97 + .03 * lj, sa = .97 + .03 * la;
-      tf(J.p, `scale(${r4(sj)})`); op(J.p, .85 + .15 * lj);
-      tf(A.p, `scale(${r4(sa)})`); op(A.p, .85 + .15 * la);
+      tf(J.p, `scale(${r4(sj)})`); op(J.p, 1);
+      tf(A.p, `scale(${r4(sa)})`); op(A.p, 1);
 
       /* Jordan: post, banner, chat, receipt */
       pressBtn(el.post, 1.0, 1.12, t, rs);
@@ -378,7 +215,7 @@
       op(el.arc, seg(t, 13.65, .3)); tf(el.arc, `translateY(${r4(.5 * (1 - IOS(seg(t, 13.65, .5))))}em)`);
       taps(A, TA, M.ta, t);
 
-      /* the task travels from Jordan's Post button to the Thesis pin on Alex's map */
+      /* the task travels from Jordan's Post button to the Palm Hall pin on Alex's map */
       let fo = 0, fx = 0, fy = 0, fs = 1;
       if (t > 1.34 && t < 2.8) {   // v5.2: leaves once Posted shows, from above the button
         const e = INOUT(seg(t, 1.5, 1.0)), land = IOS(seg(t, 2.42, .25));
@@ -406,36 +243,34 @@
   }
   /* ---------- wiring ---------- */
   const duo = Duo(hero);
-  const howHost = document.querySelector('.hwphone');
-  const howFilm = howHost && howHost.querySelector('.scr') ? Film(howHost.querySelector('.scr')) : null;
   const pauseBtn = hero.querySelector('.pause');
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
 
-  const H = { t: 0, paused: false, onScreen: true };
-  const W = { t: 0, end: 0, onScreen: false, step: -1 };
-  const HOW = [[0, 2.35], [7.35, 11.3], [11.25, 15.6]];
+  const H = { t: 0, paused: false, onScreen: !('IntersectionObserver' in window) };
 
   function show(t) { H.t = t; duo.render(t); }
 
   let raf = 0, prev = null;
   const heroRuns = () => !RM.matches && !H.paused && H.onScreen && !document.hidden;
-  const howRuns = () => howFilm && !RM.matches && W.onScreen && !document.hidden && W.t < W.end;
   function tick(now) {
     raf = 0;
+    // A frame can see a new motion preference before the change event arrives.
+    if (RM.matches) {
+      setMode();
+      return;
+    }
     const dt = prev == null ? 0 : Math.min(.1, (now - prev) / 1000);
     prev = now;
     if (heroRuns()) show((H.t + dt) % DL);
-    if (howRuns()) { W.t = Math.min(W.end, W.t + dt); howFilm.render(W.t); }
-    if (heroRuns() || howRuns()) raf = requestAnimationFrame(tick);
+    if (heroRuns()) raf = requestAnimationFrame(tick);
     else prev = null;
   }
-  function wake() { if (!raf && (heroRuns() || howRuns())) { prev = null; raf = requestAnimationFrame(tick); } }
+  function wake() { if (!raf && (heroRuns())) { prev = null; raf = requestAnimationFrame(tick); } }
 
   function setMode() {
     if (pauseBtn) pauseBtn.hidden = RM.matches;
     if (RM.matches) {
       show(DSTILL);
-      if (howFilm && W.step >= 0) { W.t = W.end = HOW[W.step][1]; howFilm.render(W.t); }
     } else show(H.t);
     wake();
   }
@@ -451,38 +286,34 @@
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(es => { H.onScreen = es[es.length - 1].isIntersecting; wake(); }).observe(duo.stage);
-    if (howFilm) {
-      new IntersectionObserver(es => { W.onScreen = es[es.length - 1].isIntersecting; wake(); }).observe(howHost);
-      const steps = [...document.querySelectorAll('.steps li')];
-      const activate = (i, instant) => {
-        if (i === W.step) return;
-        steps.forEach((li, j) => li.classList.toggle('on', j === i));
-        W.step = i;
-        const [a, b] = HOW[i];
-        W.t = RM.matches || instant ? b : a;
-        W.end = b;
-        howFilm.render(W.t);
-        wake();
-      };
-      const io = new IntersectionObserver(es => {
-        for (const e of es) if (e.isIntersecting) activate(steps.indexOf(e.target));
-      }, { rootMargin: '-48% 0px -48% 0px' });
-      steps.forEach(li => io.observe(li));
-      activate(0, false);
-      window.__tbHow = { activate, seek: t => { W.t = t; howFilm.render(t); }, state: W };
-    }
   }
 
   const remeasure = () => { duo.measure(); duo.render(H.t); };
   if ('ResizeObserver' in window) {
     new ResizeObserver(remeasure).observe(duo.stage);
-    if (howFilm) new ResizeObserver(() => { howFilm.measure(); howFilm.render(W.t); }).observe(howHost);
   }
   if (document.fonts) document.fonts.ready.then(remeasure);
 
   window.__tbFilm = {
     len: () => DL, t: () => H.t, mode: () => RM.matches ? 'still' : 'loop',
-    seek: t => show(t), paused: () => H.paused, how: window.__tbHow, still: DSTILL, steps: STEP
+    seek: t => show(t), paused: () => H.paused, still: DSTILL, steps: STEP
   };
   setMode();
+})();
+
+(() => {
+  const button = document.querySelector('.menu');
+  const nav = button.closest('nav');
+  button.hidden = false;
+  const set = open => button.setAttribute('aria-expanded', String(open));
+  button.onclick = () => set(button.getAttribute('aria-expanded') !== 'true');
+  document.addEventListener('click', e => {
+    if (!nav.contains(e.target) || e.target.closest('a')) set(false);
+  });
+  nav.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      set(false);
+      button.focus();
+    }
+  });
 })();

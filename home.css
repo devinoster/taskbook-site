@@ -253,6 +253,14 @@ svg:has(>use){fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:rou
 button{border:none;background:none;padding:0;cursor:pointer;color:inherit;font:inherit}
 .links a:hover,.fcols a:hover{text-decoration:underline;text-underline-offset:4px}
 .btn:hover{background:var(--moss)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.early{padding:72px 0;border-top:1px solid #0000001a}
+.early h2{margin:0 0 12px}
+.early p{max-width:36em}
+.early .ctas{margin:24px 0 12px}
+.early .fine{overflow-wrap:anywhere}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .anim{overflow:clip;overflow-clip-margin:10px}
 .demo,.still{--head:Gab,sans-serif;--sans:system-ui,sans-serif;--muted:#5E6862;--ink:#16231D;--butter:var(--band);--butter-soft:#FDF5DC;--card:white;font:16px/1.55 var(--sans);font-variant-numeric:tabular-nums}
 :where(.demo,.still) :where(p,dl,dd){margin:0}

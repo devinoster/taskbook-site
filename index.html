@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; connect-src 'none'" >
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Taskbook | Get it done, or get paid to do it</title>
-<meta name="description" content="Get help with pickups, laundry, cleaning, carrying boxes, assembly, tech help, returns or something else, or claim a task nearby. See the task price, Taskbook fee and card total. Launching in Miami for students 18 and older.">
+<meta name="description" content="Get help with lunch pickups, carrying boxes, laundry or setting up a printer, or claim a task nearby. See the task price, Taskbook fee and card total. Launching in Miami for students 18 and older.">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#22523D">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://taskbook.live/">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -17,136 +17,153 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Taskbook">
 <meta property="og:title" content="Taskbook | Get it done, or get paid to do it">
-<meta property="og:description" content="Get help with pickups, laundry, cleaning, carrying boxes, assembly, tech help, returns or something else, or claim a task nearby. See the task price, Taskbook fee and card total. Launching in Miami for students 18 and older.">
+<meta property="og:description" content="Get help with lunch pickups, carrying boxes, laundry or setting up a printer, or claim a task nearby. See the task price, Taskbook fee and card total. Launching in Miami for students 18 and older.">
 <meta property="og:url" content="https://taskbook.live/">
 <meta property="og:image" content="https://taskbook.live/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Taskbook. Get it done, or get paid to do it.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="home.css">
-<script src="demo.js" defer></script>
-</head><body>
-<svg class="defs" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15m-6-6 6 6-6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path pathLength="1" d="m6.5 12.5 3.6 3.6L17.5 8.7"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.6" r="1.8"/><path d="M10.2 21l2.2-6.2 2.6 2.4V21M8.2 12.5l1.8-4.2 3.6-.6 2 3.6 2.6 1M12.4 14.8l1.2-5.6"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-sb" viewBox="0 0 66 12"><rect x="0" y="7.5" width="3" height="4" rx=".8"/><rect x="4.5" y="5.5" width="3" height="6" rx=".8"/><rect x="9" y="3" width="3" height="8.5" rx=".8"/><rect x="13.5" y=".5" width="3" height="11" rx=".8"/><path d="M27.5 11.2 25.7 9a2.9 2.9 0 0 1 3.6 0Zm-4-4.4a6.1 6.1 0 0 1 8 0l1.3-1.5a8.1 8.1 0 0 0-10.6 0Zm-2.7-3.2a10.2 10.2 0 0 1 13.4 0l1.3-1.5a12.2 12.2 0 0 0-16 0Z"/><rect x="40.5" y="1" width="22" height="10" rx="3" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="42.5" y="3" width="15" height="6" rx="1.6"/><path d="M64 4.5c.9.3 1.4 1 1.4 1.5s-.5 1.2-1.4 1.5Z" fill-opacity=".45"/></symbol></svg>
-<div class="w"><nav><a class="logo" href="/"><img src="favicon.svg" alt="">Taskbook</a>
-<button hidden class="menu" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="#how">How it works</a><a href="/safety/">Safety</a><a href="/support/">Support</a></div></nav></div>
-<main><div class="w">
-<section class="hero">
- <div>
-  <p class="kick">Student to student · Coming to Miami</p>
-  <h1>Get it done.<br><span class="mark">Or get paid</span><br><span class="mark">to do it.</span></h1>
-  <p class="sub">Post a small task, like a package pickup or a load of laundry, at the price you choose. Or claim one nearby and keep the full amount.</p>
-  <div class="ctas"><a class="btn" href="mailto:support@taskbook.live?subject=Taskbook%20early%20access&amp;body=Please%20send%20this%20from%20your%20University%20of%20Miami%20email.%0A%0AI%20want%20to%20(get%20help%20%2F%20earn%20%2F%20both)%3A%20%0AMy%20building%3A%20%0A">Ask for early access</a><a class="btn ghost" href="#how">See how it works</a></div>
-  <p class="fine">Not on the App Store yet · For University of Miami students 18+</p>
+<link rel="preload" href="front/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="front/front.css">
+<script src="front/menu.js" defer></script>
+<script src="front/demo.js" defer></script>
+<script src="front/motion.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15m-6-6 6 6-6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path pathLength="1" d="m6.5 12.5 3.6 3.6L17.5 8.7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-sb" viewBox="0 0 66 12"><rect x="0" y="7.5" width="3" height="4" rx=".8"/><rect x="4.5" y="5.5" width="3" height="6" rx=".8"/><rect x="9" y="3" width="3" height="8.5" rx=".8"/><rect x="13.5" y=".5" width="3" height="11" rx=".8"/><path d="M27.5 11.2 25.7 9a2.9 2.9 0 0 1 3.6 0Zm-4-4.4a6.1 6.1 0 0 1 8 0l1.3-1.5a8.1 8.1 0 0 0-10.6 0Zm-2.7-3.2a10.2 10.2 0 0 1 13.4 0l1.3-1.5a12.2 12.2 0 0 0-16 0Z"/><rect x="40.5" y="1" width="22" height="10" rx="3" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="42.5" y="3" width="15" height="6" rx="1.6"/><path d="M64 4.5c.9.3 1.4 1 1.4 1.5s-.5 1.2-1.4 1.5Z" fill-opacity=".45"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="w hdr"><a class="brand" href="./"><img src="front/mark.svg" width="36" height="24" alt="">Taskbook</a>
+<nav class="links" aria-label="Main"><a href="#how">How it works</a><a href="#money">Pricing</a><a href="/safety/">Safety</a><a href="/support/">Support</a></nav>
+<details class="compact"><summary aria-label="Menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></summary><div class="sheet"><nav aria-label="Mobile"><a href="#how">How it works</a><a href="#money">Pricing</a><a href="/safety/">Safety</a><a href="/support/">Support</a></nav><a class="btn" href="mailto:support@taskbook.live?subject=Taskbook%20early%20access&amp;body=Please%20send%20this%20from%20your%20University%20of%20Miami%20email.%0A%0AI%20want%20to%20(get%20help%20%2F%20earn%20%2F%20both)%3A%20%0AMy%20building%3A%20%0A">Ask for early access</a></div></details>
+</div></header>
+<main id="main">
+<section class="hero cloth"><div class="w">
+ <div class="say">
+  <h1><span class="ln">Get it done.</span> <span class="ln g">Or get paid to do it.</span></h1>
+  <p class="sub">Post a small task, like a lunch pickup or a load of laundry, and choose the price. Or claim one and keep the full amount.</p>
+  <p class="fee"><span><b>If you post:</b> add a 20% fee, $2 minimum.</span> <span><b>If you earn:</b> no fee.</span></p>
+  <div class="ctas"><a class="btn gold" href="mailto:support@taskbook.live?subject=Taskbook%20early%20access&amp;body=Please%20send%20this%20from%20your%20University%20of%20Miami%20email.%0A%0AI%20want%20to%20(get%20help%20%2F%20earn%20%2F%20both)%3A%20%0AMy%20building%3A%20%0A">Ask for early access<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
+  <p class="fine">Launching soon in Miami. For University of Miami students 18+. Not on the App Store yet.</p>
  </div>
- <div class="collage">
-  <div class="ph p1"><img src="img/stock-1.jpg" alt=""></div>
-  <div class="ph p2"><img src="img/stock-2.jpg" alt=""></div>
-  <div class="anim"><div class="demo duo" role="group" aria-label="Example screens">
-<p class="sr">The buildings and tasks are fictional. Example screens of one $12 package pickup, on two phones side by side. On the left, Jordan needs help. Jordan posts the pickup and sees the $14.40 total: the $12 task price plus the $2.40 Taskbook fee. On the right, Alex earns. Alex’s map of buildings shows one pin per building with its number of open tasks and top price, never an exact address. The new pickup appears on the Palm Hall pin, and Alex claims it. At the same moment Jordan gets a banner that Alex claimed the task, and a $14.40 hold goes on the card. They chat in the app, Alex marks it done, Jordan’s card is charged $14.40, and Alex keeps $12.00, with no fee for taskers.</p>
+ <div class="show"><img class="laundry" src="front/img/laundry.jpg" width="720" height="820" alt=""><div class="demo duo" role="group" aria-label="Example screens">
+<p class="sr">The buildings and tasks are fictional. Example screens of one $12 lunch pickup, on two phones side by side. On the left, Jordan needs help. Jordan posts the pickup and sees the $14.40 total: the $12 task price plus the $2.40 Taskbook fee. On the right, Alex earns. Alex sees a list of tasks that fit a break, each with its price, where to meet and how long it takes. The new pickup joins the list. Alex opens it and claims it. Jordan gets an alert that the task was claimed, and a $14.40 hold goes on the card. They chat in the app, Alex marks it done, and Jordan’s card is charged $14.40. Jordan has 48 hours to confirm or report a problem, then Alex is paid $12.00, with no fee for taskers.</p>
 <div class="dstage" aria-hidden="true">
 <div class="dcol dj"><p class="dwho"><span class="dav">J</span><span><b>Jordan</b><small>Needs help</small></span></p>
-<div class="phone dph"><div class="dscr"><i class="disl"></i><div class="dsb"><span>5:24</span><svg><use href="#i-sb"/></svg></div>
+<div class="phone dph"><div class="dscr"><i class="disl"></i><div class="dsb"><span>5:10</span><svg><use href="#i-sb"/></svg></div>
 <div class="dvw jv1"><p class="dnb"><b>New task</b></p><div class="dbody">
-<div class="dcard"><span class="dchip">Pickup</span><p class="dtt k">Pick up a package</p><p class="dmeta">Today, 5 pm · Palm Hall</p></div>
+<div class="dcard"><span class="dchip">Pickup</span><p class="dtt k">Lunch pickup</p><p class="dmeta">By 6:00 pm · Palm Hall</p></div>
 <div class="dcard"><p class="dlbl">Task price</p><p class="dbig">$12</p><dl class="drows"><div><dt>Taskbook fee</dt><dd>$2.40</dd></div><div class="dtot k"><dt>Total</dt><dd>$14.40</dd></div></dl></div>
 <span class="dbtn dpost"><span class="b0 k">Post task</span><span class="b1"><svg><use href="#i-check"/></svg>Posted</span></span></div></div>
-<div class="dvw jv2"><p class="dnb dpeer"><svg class="dbk"><use href="#i-back"/></svg><span class="dmav a1">A</span><b>Alex M.</b></p>
-<div class="dstrip"><p class="dst">Pick up a package</p><p class="dsm"><span>Card hold $14.40</span><span class="dtag">Claimed</span></p></div>
-<div class="dchat"><p class="dempty">Chat with Alex here.</p><div class="dcol2"><p class="dbb in k">On my way to the front desk.</p><p class="dbb out k">Thanks! It’s under my name.</p><p class="dbb in k">Picked it up. Bringing it now.</p></div></div>
+<div class="dvw jv2"><p class="dnb dpeer"><svg class="dbk"><use href="#i-back"/></svg><span class="dmav a1">A</span><b>Alex</b></p>
+<div class="dstrip"><p class="dst">Lunch pickup</p><p class="dsm"><span>Card hold $14.40</span><span class="dtag">Started</span></p></div>
+<div class="dchat"><p class="dempty">Chat with Alex here.</p><div class="dcol2"><p class="dbb in k">On my way to the café.</p><p class="dbb out k">Thanks! It’s under my name.</p><p class="dbb in k">Picked it up. Bringing it now.</p></div></div>
 <p class="dcomp"><span>Message</span><i><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></i></p></div>
 <div class="dvw jv3"><p class="dnb"><b>Task</b></p><div class="dbody dmid">
 <span class="dok"><svg><use href="#i-check"/></svg></span><p class="dsub">Alex marked it done</p><p class="dlbl2 k">Charged</p><p class="dmoney k">$14.40</p>
 <div class="dcard drc"><dl class="drows"><div><dt>Task price</dt><dd>$12.00</dd></div><div><dt>Taskbook fee</dt><dd>$2.40</dd></div><div class="dtot"><dt>Total</dt><dd>$14.40</dd></div></dl></div></div></div>
-<div class="dban"><p class="dbt"><img src="favicon.svg" width="38" height="38" alt="">Taskbook<span>now</span></p><p class="dbh k">Alex claimed your task</p><p class="dbx">A $14.40 hold goes on your card.</p></div>
+<div class="dban"><p class="dbt"><img src="favicon.svg" width="38" height="38" alt="">Taskbook<span>now</span></p><p class="dbh k">Your task was claimed</p><p class="dbx">Open to see the details.</p></div>
 <i class="dtap"></i></div></div></div>
 <div class="dcol da"><p class="dwho"><span class="dav">A</span><span><b>Alex</b><small>Earns money</small></span></p>
-<div class="phone dph"><div class="dscr"><i class="disl"></i><div class="dsb"><span>5:24</span><svg><use href="#i-sb"/></svg></div>
-<div class="dvw av1"><p class="dnb dlg"><b>Earn</b></p><div class="dmap"><svg viewBox="0 0 240 400" preserveAspectRatio="xMidYMid slice"><path fill="#DAE8DE" d="M6 140c30-9 72 5 82 30s-10 47-45 51-47-14-49-41zM178 318c26-6 62 6 62 40v52h-76c-6-34-10-80 14-92zM-6 6h40c6 22-6 40-28 44h-12z"/><ellipse cx="198" cy="172" rx="27" ry="18" fill="#D2E3DC"/><g fill="#E1E7E3"><rect x="14" y="58" width="46" height="34" rx="4"/><rect x="72" y="24" width="50" height="44" rx="4"/><rect x="170" y="22" width="54" height="50" rx="4"/><rect x="176" y="208" width="48" height="40" rx="4"/><rect x="18" y="238" width="44" height="40" rx="4"/><rect x="78" y="232" width="40" height="54" rx="4"/><rect x="96" y="330" width="46" height="40" rx="4"/><rect x="16" y="330" width="42" height="44" rx="4"/><rect x="160" y="132" width="20" height="16" rx="3"/></g><g fill="none" stroke="#FFFFFF" stroke-linecap="round"><path stroke-width="10" d="M-10 112C70 92 150 136 250 108M146-10c-10 100 22 170-6 250s-22 112 6 170M-10 302c70-22 160 18 260-20"/><path stroke-width="4" d="M40-10c10 60-10 86 30 116M150 196c40 10 62 40 100 36M30 302c10 40 50 62 60 110M-10 212c50-10 96 10 152-8"/></g></svg>
-<span class="dpa dq2"><i class="ddot"></i><span class="dpin"><b>Banyan Court</b><span class="dpp">1 task · up to $18</span></span></span>
-<span class="dpa dq3"><i class="ddot"></i><span class="dpin"><b>Mango Tower</b><span class="dpp">1 task · up to $15</span></span></span>
-<span class="dpa dq1"><i class="dring"></i><i class="ddot"></i><span class="dpin dhot"><b class="k">Palm Hall</b><span class="dpp"><span class="m0">2 tasks · up to $24</span><span class="m1">3 tasks · up to $24</span></span></span></span></div>
-<div class="dsheet"><i class="dgrab"></i><div class="dcard dnear"><p class="dtt k">Pick up a package</p><p class="dwalk"><svg><use href="#i-walk"/></svg>Palm Hall · 5 min walk</p><p class="dget">You get $12.00</p>
-<span class="dbtn dclaim"><span class="b0 k">Claim</span><span class="b1"><svg><use href="#i-check"/></svg>Claimed</span></span></div></div></div>
-<div class="dvw av2"><p class="dnb dpeer"><svg class="dbk"><use href="#i-back"/></svg><span class="dmav">J</span><b>Jordan R.</b></p>
-<div class="dstrip"><p class="dst">Pick up a package</p><p class="dsm"><span>You get $12.00</span><span class="dtag">Claimed</span></p></div>
-<div class="dchat"><p class="dempty">Chat with Jordan here.</p><div class="dcol2"><p class="dbb out k">On my way to the front desk.</p><p class="dbb in k">Thanks! It’s under my name.</p><p class="dbb out k">Picked it up. Bringing it now.</p></div></div>
+<div class="phone dph"><div class="dscr"><i class="disl"></i><div class="dsb"><span>5:10</span><svg><use href="#i-sb"/></svg></div>
+<div class="dvw av1"><p class="dnb dlg"><b>Earn</b></p><div class="dlist"><p class="dfit"><span class="dn"><span class="m0">Fits your break · 2</span><span class="m1">Fits your break · 3</span></span><span>You keep</span></p><div class="dt dnew"><p class="dtr k"><b>Lunch pickup</b><b>$12</b></p><p>Café → Palm Hall lobby</p><p>About 20 min + 5 min walk</p><p class="dfits"><svg><use href="#i-check"/></svg>35 min spare</p></div><div class="dt"><p class="dtr k"><b>Printer setup</b><b>$25</b></p><p>Banyan Court lobby</p><p>40 min + 5 min walk</p><p class="dfits"><svg><use href="#i-check"/></svg>15 min spare</p></div><div class="dt"><p class="dtr k"><b>Carry boxes</b><b>$40</b></p><p>Mango Tower lobby</p><p>25 min + 5 min walk</p><p class="dfits"><svg><use href="#i-check"/></svg>30 min spare</p></div></div><div class="dsheet"><p class="dback"><svg><use href="#i-back"/></svg>Tasks</p><p class="dh k">Lunch pickup</p><p class="dsteps"><span class="on">Open</span><span>Claimed</span><span>Started</span><span>Done</span></p><p class="dway k">Café → Palm Hall lobby</p><p class="dmeta">1 bag · By 6:00 pm</p><p class="dfits"><svg><use href="#i-check"/></svg>35 min spare</p><p class="dkeep"><b>You keep</b><b class="dgold">$12</b></p><span class="dbtn dclaim"><span class="b0 k">Claim for $12</span><span class="b1"><svg><use href="#i-check"/></svg>Claimed</span></span></div></div>
+<div class="dvw av2"><p class="dnb dpeer"><svg class="dbk"><use href="#i-back"/></svg><span class="dmav">J</span><b>Jordan</b></p>
+<div class="dstrip"><p class="dst">Lunch pickup</p><p class="dsm"><span>You keep $12</span><span class="dtag">Started</span></p></div>
+<div class="dchat"><p class="dempty">Chat with Jordan here.</p><div class="dcol2"><p class="dbb out k">On my way to the café.</p><p class="dbb in k">Thanks! It’s under my name.</p><p class="dbb out k">Picked it up. Bringing it now.</p></div></div>
 <span class="dbtn ddone"><span class="b0 k">Mark done</span><span class="b1"><svg><use href="#i-check"/></svg>Marked done</span></span></div>
 <div class="dvw av3"><p class="dnb"><b>Task</b></p><div class="dbody dmid">
 <span class="dkm"><i class="dkc"></i><span class="dkw"><span><svg viewBox="0 0 24 24"><path d="m6.5 12.5 3.6 3.6L17.5 8.7"/></svg></span></span></span><p class="dsub">Marked done</p><p class="dlbl2 k">You keep</p><p class="dmoney k">$12.00</p>
-<div class="dcard drc"><dl class="drows"><div><dt>Task price</dt><dd>$12.00</dd></div><div><dt>Fee for taskers</dt><dd>$0.00</dd></div><div class="dtot"><dt>You keep</dt><dd>$12.00</dd></div></dl></div></div></div>
+<div class="dcard drc"><p class="dnext">Jordan has 48 hours to confirm. Then you’re paid.</p></div></div></div>
 <i class="dtap"></i></div></div></div>
 <span class="dfly"><i></i>Pickup · $12</span></div>
-<div class="dcap" aria-hidden="true"><p class="dc"><b>1</b><span>Jordan posts a $12 pickup</span></p><p class="dc"><b>2</b><span>Alex sees it nearby and claims it</span></p><p class="dc"><b>3</b><span>They chat and Alex picks it up</span></p><p class="dc"><b>4</b><span>Done. Jordan pays $14.40. Alex keeps $12.</span></p></div>
+<div class="dcap" aria-hidden="true"><p class="dc"><b>1</b><span>Jordan posts a $12 pickup</span></p><p class="dc"><b>2</b><span>Alex has a free hour and claims it</span></p><p class="dc"><b>3</b><span>They chat and Alex picks it up</span></p><p class="dc"><b>4</b><span>Done. Jordan pays $14.40. Alex keeps $12.</span></p></div>
+<p class="made">Example screens. Names, tasks and buildings are made up.</p>
 <div class="ctl"><div class="dbars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><button type="button" class="pause" aria-label="Pause the example" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pi" d="M7.5 6v8m5-8v8"/><path class="pl" d="M7.6 5.6v8.8l7-4.4Z"/></svg></button></div>
-</div>
-</div>
- </div>
-</section></div>
-
-<section class="band" id="money"><div class="w">
- <h2>One app, two ways to use it.</h2>
- <div class="two">
-  <div class="side"><h3>Need a hand?</h3><p>Each task starts at a suggested price you can move up or down. Every task is between $5 and $150. You pay that price plus a 20% Taskbook fee ($2 minimum). See the total before you post.</p>
-   <ul class="rows"><li>Pick up a package<b>$12</b></li><li>Do a load of laundry<b>$24</b></li><li>Carry two boxes<b>$40</b></li></ul>
-   <p class="tag">Example prices. The poster sets the price.</p></div>
-  <div class="side"><h3>Want to earn?</h3><p>Choose a task in a nearby building. See what you’ll earn before you claim it and keep the full task price. Taskers pay no Taskbook fee.</p>
-   <ul class="rows"><li>You keep on a $12 pickup<b>$12.00</b></li><li>Fee for taskers<b>$0.00</b></li><li>Where tasks show<b>By building</b></li></ul>
-   <p class="tag">Tasks show by building, never an exact address.</p></div>
- </div>
+</div></div>
 </div></section>
+<div class="edge" aria-hidden="true"></div>
 
-<div class="ex"><div class="w exin"><span class="exl">Example tasks</span><span class="chip">Pickup<i>$12</i></span><span class="chip">Laundry<i>$24</i></span><span class="chip">Carry boxes<i>$40</i></span><span class="chip">Clean my room</span><span class="chip">Assembly</span><span class="chip">Tech help</span><span class="chip">Drop off a return</span><span class="chip">Something else</span></div></div>
+<section class="menu" id="tasks"><div class="w">
+ <figure class="snap"><img src="front/img/package.jpg" width="480" height="650" alt="A smiling person with a backpack carrying a cardboard box past an apartment building."></figure>
+ <div><h2>What can you post?</h2><p class="intro2">Small jobs around your building. These are example prices. You set your own. Tasks run from 8 am to 10:30 pm.</p>
+ <ul class="jobs"><li><span>Lunch pickup, already paid for</span><b>$12</b></li><li><span>Carry boxes</span><b>$40</b></li><li><span>Laundry, one load</span><b>$24</b></li><li><span>Printer setup</span><b>$25</b></li></ul>
+ <p class="tag">The poster also pays a 20% fee, $2 minimum. A $12 lunch pickup comes to $14.40.</p></div>
+</div></section>
 
 <section id="how" class="w how">
- <h2>How it works</h2><p class="lede">Jordan posts a $12 package pickup. Alex claims it.</p>
- <div class="steps">
-  <div class="step"><div class="n">01</div><h3>Post it</h3><p>Jordan sees the $14.40 total before posting. Nothing is held or charged yet.</p><div class="phone still" aria-hidden="true"><div class="dscr"><i class="disl"></i><div class="dsb"><span>5:24</span><svg><use href="#i-sb"/></svg></div>
+ <h2>How it works</h2><p class="intro2">Jordan posts a $12 lunch pickup. Alex claims it.</p>
+ <ol class="steps">
+  <li class="step"><div class="shot" aria-hidden="true"><i class="bg"></i><div class="phone still"><div class="dscr"><i class="disl"></i><div class="dsb"><span>5:10</span><svg><use href="#i-sb"/></svg></div>
 <div class="dvw jv1"><p class="dnb"><b>New task</b></p><div class="dbody">
-<div class="dcard"><span class="dchip">Pickup</span><p class="dtt k">Pick up a package</p><p class="dmeta">Today, 5 pm · Palm Hall</p></div>
-<div class="dcard"><p class="dlbl">Task price</p><p class="dbig">$12</p><dl class="drows"><div><dt>Taskbook fee</dt><dd>$2.40</dd></div><div class="dtot k"><dt>Total</dt><dd>$14.40</dd></div></dl></div>
+<div class="dcard"><span class="dchip">Pickup</span><p class="dtt k">Lunch pickup</p><p class="dmeta">By 6:00 pm · Palm Hall</p></div>
+<div class="dcard"><p class="dlbl">Task price</p><p class="dbig"><span class="rl"><span>$10</span><span>$12</span></span></p><dl class="drows"><div><dt>Taskbook fee</dt><dd><span class="rl"><span>$2.00</span><span>$2.40</span></span></dd></div><div class="dtot k"><dt>Total</dt><dd><span class="rl"><span>$12.00</span><span>$14.40</span></span></dd></div></dl></div>
 <span class="dbtn dpost"><span class="b0 k">Post task</span><span class="b1"><svg><use href="#i-check"/></svg>Posted</span></span></div></div>
-</div></div></div>
-  <div class="step"><div class="n">02</div><h3>A student claims it</h3><p>Alex claims it. A $14.40 hold goes on Jordan’s card. They chat in the app.</p><div class="phone still" aria-hidden="true"><div class="dscr"><i class="disl"></i><div class="dsb"><span>5:24</span><svg><use href="#i-sb"/></svg></div>
-<div class="dvw av1"><p class="dnb dlg"><b>Earn</b></p><div class="dmap"><svg viewBox="0 0 240 400" preserveAspectRatio="xMidYMid slice"><path fill="#DAE8DE" d="M6 140c30-9 72 5 82 30s-10 47-45 51-47-14-49-41zM178 318c26-6 62 6 62 40v52h-76c-6-34-10-80 14-92zM-6 6h40c6 22-6 40-28 44h-12z"/><ellipse cx="198" cy="172" rx="27" ry="18" fill="#D2E3DC"/><g fill="#E1E7E3"><rect x="14" y="58" width="46" height="34" rx="4"/><rect x="72" y="24" width="50" height="44" rx="4"/><rect x="170" y="22" width="54" height="50" rx="4"/><rect x="176" y="208" width="48" height="40" rx="4"/><rect x="18" y="238" width="44" height="40" rx="4"/><rect x="78" y="232" width="40" height="54" rx="4"/><rect x="96" y="330" width="46" height="40" rx="4"/><rect x="16" y="330" width="42" height="44" rx="4"/><rect x="160" y="132" width="20" height="16" rx="3"/></g><g fill="none" stroke="#FFFFFF" stroke-linecap="round"><path stroke-width="10" d="M-10 112C70 92 150 136 250 108M146-10c-10 100 22 170-6 250s-22 112 6 170M-10 302c70-22 160 18 260-20"/><path stroke-width="4" d="M40-10c10 60-10 86 30 116M150 196c40 10 62 40 100 36M30 302c10 40 50 62 60 110M-10 212c50-10 96 10 152-8"/></g></svg>
-<span class="dpa dq2"><i class="ddot"></i><span class="dpin"><b>Banyan Court</b><span class="dpp">1 task · up to $18</span></span></span>
-<span class="dpa dq3"><i class="ddot"></i><span class="dpin"><b>Mango Tower</b><span class="dpp">1 task · up to $15</span></span></span>
-<span class="dpa dq1"><i class="dring"></i><i class="ddot"></i><span class="dpin dhot"><b class="k">Palm Hall</b><span class="dpp"><span class="m0">2 tasks · up to $24</span><span class="m1">3 tasks · up to $24</span></span></span></span></div>
-<div class="dsheet"><i class="dgrab"></i><div class="dcard dnear"><p class="dtt k">Pick up a package</p><p class="dwalk"><svg><use href="#i-walk"/></svg>Palm Hall · 5 min walk</p><p class="dget">You get $12.00</p>
-<span class="dbtn dclaim"><span class="b0 k">Claim</span><span class="b1"><svg><use href="#i-check"/></svg>Claimed</span></span></div></div></div>
-</div></div></div>
-  <div class="step"><div class="n">03</div><h3>Done and paid</h3><p>Once the task is done, Jordan pays $14.40 and Alex keeps the full $12.</p><div class="note"><div class="big">$14.40</div><small>charged on a $12 task<br>($12 + $2.40 Taskbook fee)</small><div class="big">$12.00</div><small>kept by the tasker</small></div></div>
- </div>
+</div></div></div><h3>Post it</h3><p>Jordan picks a time, chooses the price and sees the full total before posting.</p><p class="cash">Nothing held or charged yet</p></li>
+  <li class="step"><div class="shot" aria-hidden="true"><i class="bg"></i><div class="phone still"><div class="dscr"><i class="disl"></i><div class="dsb"><span>5:10</span><svg><use href="#i-sb"/></svg></div>
+<div class="dvw av1"><p class="dnb dlg"><b>Earn</b></p><div class="dlist"><p class="dfit"><span class="dn"><span class="m0">Fits your break · 3</span><span class="m1">Fits your break · 3</span></span><span>You keep</span></p><div class="dt dnew"><p class="dtr k"><b>Lunch pickup</b><b>$12</b></p><p>Café → Palm Hall lobby</p><p>About 20 min + 5 min walk</p><p class="dfits"><svg><use href="#i-check"/></svg>35 min spare</p></div><div class="dt"><p class="dtr k"><b>Printer setup</b><b>$25</b></p><p>Banyan Court lobby</p><p>40 min + 5 min walk</p><p class="dfits"><svg><use href="#i-check"/></svg>15 min spare</p></div><div class="dt"><p class="dtr k"><b>Carry boxes</b><b>$40</b></p><p>Mango Tower lobby</p><p>25 min + 5 min walk</p><p class="dfits"><svg><use href="#i-check"/></svg>30 min spare</p></div></div><div class="dsheet"><p class="dback"><svg><use href="#i-back"/></svg>Tasks</p><p class="dh k">Lunch pickup</p><p class="dsteps"><span class="on">Open</span><span>Claimed</span><span>Started</span><span>Done</span></p><p class="dway k">Café → Palm Hall lobby</p><p class="dmeta">1 bag · By 6:00 pm</p><p class="dfits"><svg><use href="#i-check"/></svg>35 min spare</p><p class="dkeep"><b>You keep</b><b class="dgold">$12</b></p><span class="dbtn dclaim"><span class="b0 k">Claim for $12</span><span class="b1"><svg><use href="#i-check"/></svg>Claimed</span></span></div></div>
+</div></div></div><h3>A student claims it</h3><p>Alex sees it in the list of tasks that fit a break, and claims it. They sort out the details in the app’s chat.</p><p class="cash">$14.40 held on Jordan’s card</p></li>
+  <li class="step"><div class="shot" aria-hidden="true"><i class="bg"></i><div class="phone still"><div class="dscr"><i class="disl"></i><div class="dsb"><span>5:35</span><svg><use href="#i-sb"/></svg></div>
+<div class="dvw av3"><p class="dnb"><b>Task</b></p><div class="dbody dmid">
+<span class="dkm"><i class="dkc"></i><span class="dkw"><span><svg viewBox="0 0 24 24"><path d="m6.5 12.5 3.6 3.6L17.5 8.7"/></svg></span></span></span><p class="dsub">Marked done</p><p class="dlbl2 k">You keep</p><p class="dmoney k">$12.00</p>
+<div class="dcard drc"><p class="dnext">Jordan has 48 hours to confirm. Then you’re paid.</p></div></div></div>
+</div></div></div><h3>Done, then paid</h3><p>Alex marks it done and Jordan is charged. Jordan then has 48 hours to confirm or report a problem before Alex is paid.</p><p class="cash">Alex keeps the full $12.00</p></li>
+ </ol>
 </section>
 
-<section class="trust"><div class="w">
- <h2>What keeps it safe, and what doesn't.</h2>
- <div class="tl">
-  <div><h3>UM email only</h3><p>You sign in with your University of Miami email. We don't run background checks.</p></div>
-  <div><h3>Charged only when it's done</h3><p>Your card gets a hold when someone claims your task. You’re charged when it’s done.</p></div>
-  <div><h3>Reporting a problem</h3><p>Use <a href="/support/#report">Support</a> to report a problem within 48 hours of completion.</p></div>
-  <div><h3>Chat stays in the app</h3><p>Meet in public. Block or report anyone from chat.</p></div>
+<section class="money" id="money"><div class="w">
+ <h2><span class="ph">One app,</span> <span class="ph">two ways to use it.</span></h2><p class="intro2">The same three tasks, from both sides.</p>
+ <div class="book"><div class="two">
+  <div class="side"><h3>Need a hand?</h3><p>Choose your price. The app shows the lowest and highest for each task. You pay that plus a 20% Taskbook fee ($2 minimum), and see the total before you post.</p>
+   <table class="sums"><thead><tr><th scope="col">Example task</th><th scope="col">You pay in total</th></tr></thead><tbody>
+   <tr><th scope="row">Pick up lunch<small>$12 + $2.40 fee</small></th><td>$14.40</td></tr>
+   <tr><th scope="row">Do a load of laundry<small>$24 + $4.80 fee</small></th><td>$28.80</td></tr>
+   <tr><th scope="row">Carry two boxes<small>$40 + $8 fee</small></th><td>$48.00</td></tr></tbody></table>
+   <p class="tag">Example prices. The poster sets the price. <a href="/refunds/">Cancelling and refunds</a></p></div>
+  <div class="side"><h3>Want to earn?</h3><p>Pick a task that fits your break. See what you’ll earn before you claim it, and keep the full task price.</p>
+   <table class="sums"><thead><tr><th scope="col">Same task</th><th scope="col">You keep, no fee</th></tr></thead><tbody>
+   <tr><th scope="row">Pick up lunch</th><td>$12.00</td></tr>
+   <tr><th scope="row">Do a load of laundry</th><td>$24.00</td></tr>
+   <tr><th scope="row">Carry two boxes</th><td>$40.00</td></tr></tbody></table>
+   <p class="tag">You’re paid when the poster confirms, or after 48 hours if no problem is reported.</p></div>
+ </div></div>
+</div></section>
+
+<section class="safe"><div class="w">
+ <h2><span class="ph">What keeps it safe,</span> <span class="ph">and what doesn’t.</span></h2>
+ <div class="does">
+  <div><h3>What Taskbook does</h3><ul>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.6 4.6L19 7.5"/></svg><span><b>UM email only.</b> Everyone confirms they are 18 or older.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.6 4.6L19 7.5"/></svg><span><b>Keep room numbers out of your post.</b> Other students can read it, so the app turns down a post with a room number in it.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.6 4.6L19 7.5"/></svg><span><b>Chat stays in the app.</b> You can report or block someone from the task.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.6 4.6L19 7.5"/></svg><span><b>48 hours to report a problem.</b> Reporting pauses the payment while a person on our team reviews it.</span></li>
+  </ul></div>
+  <div class="no"><h3>What it doesn’t do</h3><ul>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M7 7l10 10M17 7 7 17"/></svg><span><b>No background checks.</b> A UM email only shows that someone has an address at the school.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M7 7l10 10M17 7 7 17"/></svg><span><b>No supervision.</b> We don’t watch over tasks or guarantee any task, person or result.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M7 7l10 10M17 7 7 17"/></svg><span><b>No insurance.</b> Tasks, belongings and people are not insured by us.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M7 7l10 10M17 7 7 17"/></svg><span><b>No rides, schoolwork, pet care, alcohol or drugs.</b> These and some other tasks are not allowed.</span></li>
+  </ul></div>
  </div>
- <p class="em">In an emergency, call 911 first. Taskbook is not an emergency service.</p>
+ <div class="meet"><h3>Meet in public.</h3><p>Every poster agrees to meet somewhere public, like the building lobby. Hand things over there.</p></div>
+ <div class="sos"><p><b>In an emergency, call 911 first.</b> Taskbook is not an emergency service.</p><a class="btn ghost" href="/safety/">Read the safety page<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
 </div></section>
 
-<section class="early" id="early-access"><div class="w">
- <h2>Want in early?</h2>
- <p>Taskbook starts as a small pilot in Miami buildings. Tell us if you want help, want to earn, or both, and which building you live in. We'll reach out when your building opens.</p>
- <div class="ctas"><a class="btn" href="mailto:support@taskbook.live?subject=Taskbook%20early%20access&amp;body=Please%20send%20this%20from%20your%20University%20of%20Miami%20email.%0A%0AI%20want%20to%20(get%20help%20%2F%20earn%20%2F%20both)%3A%20%0AMy%20building%3A%20%0A">Ask for early access</a></div>
- <p class="fine">Opens an email to support@taskbook.live. Send it from your University of Miami email. An invite isn't guaranteed. <a href="/privacy/#early-access">What we keep</a></p>
+<div class="edge up" aria-hidden="true"></div>
+<section class="soon cloth"><div class="w">
+ <h2><span class="ph">Launching soon</span> <span class="ph">in Miami.</span></h2>
+ <div> <p><b>Which building do you live in?</b> Tell us, and say if you want help, want to earn, or both. It starts as a small pilot, so there may be few tasks near you at first.</p>
+ <a class="btn gold" href="mailto:support@taskbook.live?subject=Taskbook%20early%20access&amp;body=Please%20send%20this%20from%20your%20University%20of%20Miami%20email.%0A%0AI%20want%20to%20(get%20help%20%2F%20earn%20%2F%20both)%3A%20%0AMy%20building%3A%20%0A">Ask for early access<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+ <p class="fine">Opens an email to support@taskbook.live. Send it from your University of Miami address. An invite isn’t guaranteed. <a href="/privacy/#early-access">What we keep</a></p></div>
 </div></section>
-
 </main>
 <footer><div class="w">
- <div class="badge">Launching soon in Miami</div>
- <div class="fbig">Taskbook<span>.</span></div>
  <div class="fcols">
-  <div><h4>Contact</h4><a href="mailto:support@taskbook.live">support@taskbook.live</a>Taskbook LLC · Florida</div>
-  <div><h4>Taskbook</h4><a href="#how">How it works</a><a href="#money">Pricing</a></div>
-  <div><h4>Help</h4><a href="/safety/">Safety</a><a href="/support/">Support</a><a href="/support/#report">Report a problem</a></div>
-  <div><h4>Policies</h4><a href="/refunds/">Refunds</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></div>
+  <div><a class="brand" href="./"><img src="front/mark.svg" width="36" height="24" alt="">Taskbook</a><a href="mailto:support@taskbook.live">support@taskbook.live</a><p>Taskbook LLC, Florida</p></div>
+  <nav aria-label="Product"><b>Taskbook</b><a href="#how">How it works</a><a href="#money">Pricing</a></nav>
+  <nav aria-label="Help"><b>Help</b><a href="/support/">Support</a><a href="/safety/">Safety</a><a href="/support/#report">Report a problem</a></nav>
+  <nav aria-label="Policies"><b>Policies</b><a href="/refunds/">Refunds</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></nav>
  </div>
- <div class="legal">© 2026 Taskbook LLC</div>
+ <p class="fineprint">© 2026 Taskbook LLC. Taskbook is independent and is not affiliated with or endorsed by any university.</p>
 </div></footer>
-</body></html>
+</body>
+</html>

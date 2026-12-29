@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Help and contact · Taskbook</title>
 <meta name="description" content="How to reach Taskbook, how to report a problem, and answers about payments, refunds and accounts.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#22523D">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://taskbook.live/support/">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
@@ -24,22 +24,28 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Taskbook. Students helping students with small tasks in Miami.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../site.css">
-<script src="../site.js" defer></script>
+<link rel="preload" href="/front/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/front/front.css">
+<link rel="stylesheet" href="/front/pages.css">
+<script src="/front/menu.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><div class="wrap hdr"><a class="brand" href="../"><img src="../favicon.svg" width="38" height="38" alt="">Taskbook</a>
-<nav class="links" aria-label="Main"><a href="../#how">How it works</a><a href="../#money">Pricing</a><a href="../safety/">Safety</a><a href="../support/" aria-current="page">Support</a></nav>
-<a class="btn topbtn" href="/">Home</a>
-<details class="compact"><summary aria-label="Menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg></summary><nav aria-label="Mobile"><a href="../#how">How it works</a><a href="../#money">Pricing</a><a href="../safety/">Safety</a><a href="../support/" aria-current="page">Support</a><a href="/">Home</a><a href="../refunds/">Refunds</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a></nav></details>
+<header><div class="w hdr"><a class="brand" href="/"><img src="/front/mark.svg" width="36" height="24" alt="">Taskbook</a>
+<nav class="links" aria-label="Main"><a href="/#how">How it works</a><a href="/#money">Pricing</a><a href="/safety/">Safety</a><a href="/support/" aria-current="page">Support</a></nav>
+<details class="compact"><summary aria-label="Menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></summary><div class="sheet"><nav aria-label="Mobile"><a href="/#how">How it works</a><a href="/#money">Pricing</a><a href="/safety/">Safety</a><a href="/support/" aria-current="page">Support</a></nav><a class="btn" href="mailto:support@taskbook.live?subject=Taskbook%20early%20access&amp;body=Please%20send%20this%20from%20your%20University%20of%20Miami%20email.%0A%0AI%20want%20to%20(get%20help%20%2F%20earn%20%2F%20both)%3A%20%0AMy%20building%3A%20%0A">Ask for early access</a></div></details>
 </div></header>
 <main id="main">
-<div class="page"><div class="wrap">
+<div class="page">
+<div class="top cloth"><div class="w">
 <h1>Help and contact</h1>
 <p class="lede">Need help with a task, a payment or your account? Write to us.</p>
+</div></div>
+<div class="edge" aria-hidden="true"></div>
+<div class="w">
 <p class="alert"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.2 3.8h2.4l1.4 4-1.9 1.3a10 10 0 0 0 5.8 5.8l1.3-1.9 4 1.4v2.4a2 2 0 0 1-2.1 2A14.5 14.5 0 0 1 5.2 5.9a2 2 0 0 1 2-2.1z"/></svg><span><b>In an emergency, call 911 first.</b> Taskbook is not an emergency service. If you are in danger, call 911, then tell us.</span></p>
-<div class="prose">
+<div class="prose wide"><div class="help">
+<section>
 <div class="card">
 <h2>Email us</h2>
 <p class="big"><a href="mailto:support@taskbook.live">support@taskbook.live</a></p>
@@ -52,33 +58,41 @@
 <li><strong>By email:</strong> tell us the task, the date and what happened.</li>
 </ul>
 <p>Reports go to the Taskbook team, not to the other student. Please don’t send passwords or full card numbers.</p>
-
+</section>
+<section>
 <h2 id="faq">Common questions</h2>
 <div class="faq">
 <details><summary>When am I charged?</summary><div class="a"><p>When you post, your card is saved and nothing is charged. When a student claims your task, the total is held on your card. A hold is not a charge.</p><p>You are charged when the Tasker marks the task Done. You then have 48 hours to confirm or report a problem. If the charge does not go through, the task is not marked Done and the app asks you to pay.</p></div></details>
 <details><summary>When does the Tasker get paid?</summary><div class="a"><p>48 hours after the Tasker marks the task Done, or right away when the Poster confirms. If there is a problem report or a block first, the payment is paused while a Taskbook person reviews it.</p><p>Until then the task price waits in the Tasker’s own Stripe account. Taskbook then releases the payout and asks Stripe to send it to the Tasker’s bank once Stripe shows the money as available. The first payout can take a week or more.</p></div></details>
 <details><summary>What does Taskbook cost?</summary><div class="a"><p>Posters pay a 20% Taskbook fee ($2 minimum) on top of the task price. Taskers receive the full task price. You see the full total before you post.</p></div></details>
-<details><summary>How do refunds work?</summary><div class="a"><p>Refunds are full only. If you report a problem within 48 hours of Done, payment to the tasker is paused and a Taskbook person reviews the chat and anything you email us. The result is a full refund to you or full payment to the Tasker.</p><p>Refunds go back to the card you paid with. The full rules are in the <a href="../refunds/">refund policy</a>.</p></div></details>
+<details><summary>How do refunds work?</summary><div class="a"><p>Refunds are full only. If you report a problem within 48 hours of Done, payment to the tasker is paused and a Taskbook person reviews the chat and anything you email us. The result is a full refund to you or full payment to the Tasker.</p><p>Refunds go back to the card you paid with. The full rules are in the <a href="/refunds/">refund policy</a>.</p></div></details>
 <details><summary>What if the Tasker doesn’t show up?</summary><div class="a"><p>If the Tasker has not started, cancel in the app. The hold on your card is released and you are not charged. If the Tasker pressed Start but never came, report a problem in the app or write to us, and we decide.</p></div></details>
 <details><summary>Can I pay or be paid outside the app?</summary><div class="a"><p>For tasks found on Taskbook, please pay and get paid only in the app. Refunds and problem reports work only for money that moves through Taskbook. We cannot hold or refund money that moves another way.</p></div></details>
 <details><summary>Can I change the price?</summary><div class="a"><p>Posters set the price. If nobody has claimed a task yet, the app may let the poster raise it.</p></div></details>
-<details><summary>What can’t I post?</summary><div class="a"><p>No rides, meal swipes, schoolwork, alcohol or drugs, weapons, pet care, vehicle or car tasks, or work that may need a licence. The full list is in the <a href="../terms/#s7">Terms</a>.</p></div></details>
+<details><summary>What can’t I post?</summary><div class="a"><p>No rides, meal swipes, schoolwork, alcohol or drugs, weapons, pet care, vehicle or car tasks, or work that may need a licence. The full list is in the <a href="/terms/#s7">Terms</a>.</p></div></details>
 <details><summary>Who can use Taskbook?</summary><div class="a"><p>University of Miami students who are 18 or older, signing in with their UM email. Taskbook is an early pilot in Miami, so there may be few tasks near you at first.</p><p>Taskbook is independent and is not affiliated with or endorsed by any university.</p></div></details>
 <details><summary>What hours can tasks run?</summary><div class="a"><p>Tasks can start from 8 am and must be finished by 10:30 pm, Eastern Time. You can still post, claim and chat at any hour.</p></div></details>
 <details><summary>How do I delete my account?</summary><div class="a"><p>In the app, go to Account, then Delete account. Open tasks, payments or disputes are finished first, and we keep the records the law requires.</p></div></details>
 <details><summary>How do I get a copy of my data?</summary><div class="a"><p>Email <a href="mailto:support@taskbook.live">support@taskbook.live</a> with the subject “Privacy”. We reply within 30 days and may need to check that it is you.</p></div></details>
 </div>
-
+</section>
+<section>
 <h2 id="company">Company</h2>
 <p>Taskbook LLC, a Florida company</p>
-<p>See also: <a href="../safety/">Safety</a>, <a href="../terms/">Terms</a>, <a href="../privacy/">Privacy</a>, <a href="../refunds/">Refunds</a>.</p>
-</div>
+<p>See also: <a href="/safety/">Safety</a>, <a href="/terms/">Terms</a>, <a href="/privacy/">Privacy</a>, <a href="/refunds/">Refunds</a>.</p>
+</section>
 </div></div>
+</div>
+</div>
 </main>
-<footer><div class="wrap"><div class="footgrid"><div><a class="brand" href="../"><img src="../favicon.svg" width="38" height="38" alt="">Taskbook</a><p>Taskbook LLC · Florida</p><a href="mailto:support@taskbook.live">support@taskbook.live</a></div>
-<nav aria-label="Product"><b>Taskbook</b><a href="../#how">How it works</a><a href="../#money">Pricing</a><a href="/">Home</a></nav>
-<nav aria-label="Help"><b>Help</b><a href="../support/" aria-current="page">Support</a><a href="../safety/">Safety</a><a href="../support/#report">Report a problem</a></nav>
-<nav aria-label="Policies"><b>Policies</b><a href="../refunds/">Refunds</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a></nav></div>
-<p class="legalnote">© 2026 Taskbook LLC. Taskbook is independent and is not affiliated with or endorsed by any university.</p></div></footer>
+<footer><div class="w">
+ <div class="fcols">
+  <div><a class="brand" href="/"><img src="/front/mark.svg" width="36" height="24" alt="">Taskbook</a><a href="mailto:support@taskbook.live">support@taskbook.live</a><p>Taskbook LLC, Florida</p></div>
+  <nav aria-label="Product"><b>Taskbook</b><a href="/#how">How it works</a><a href="/#money">Pricing</a></nav>
+  <nav aria-label="Help"><b>Help</b><a href="/support/">Support</a><a href="/safety/">Safety</a><a href="/support/#report">Report a problem</a></nav>
+  <nav aria-label="Policies"><b>Policies</b><a href="/refunds/">Refunds</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></nav>
+ </div>
+ <p class="fineprint">© 2026 Taskbook LLC. Taskbook is independent and is not affiliated with or endorsed by any university.</p>
+</div></footer>
 </body>
 </html>

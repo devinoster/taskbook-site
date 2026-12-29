@@ -1,4 +1,3 @@
-/* Taskbook site v3.2 · D156 original look (Devin, Dec 18): the app's own colors. White page, ink #16231D buttons, moss #2F6F55 accents, butter #F2C14E for money, Gabarito headings. Light only. */
 @font-face{font-family:"Gabarito";src:url("fonts/Gabarito.ttf") format("truetype");font-weight:400 900;font-display:swap}
 :root{color-scheme:light;
  --page:#FFFFFF;--soft:#F3F5F3;--card:#FFFFFF;--ink:#16231D;--ink2:#33433B;--muted:#5E6862;--line:#E3E8E5;--field:#8A948F;

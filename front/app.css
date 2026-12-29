@@ -111,7 +111,8 @@
 .xstar .f p.one{justify-content:center}
 .k1,.k2,.duo :is(.b-paper,.b-color,.b-marks,.a-sent){opacity:0}
 .da .b-paper{opacity:1}
-@container (max-width:265px){.et{display:none}}
+.xf i{white-space:nowrap}
+@container (max-width:265px){.xf i{display:none}}@container (max-width:200px){.xf.c>span+span{display:none}}
 .ck{display:inline-grid}.ck>*{grid-area:1/1}
 
 /* two phones side by side leave little room: only the current step is named */
@@ -160,13 +161,15 @@
 .mo .on .yo{animation:xfade .28s 1.3s ease both}
 /* step 1: one idea, big words */
 .big{padding-top:17cqw!important}
-.big :is(.xt,.xch,.xm,.xpay p:not(.t),.bc){display:none}
+.big :is(.xt,.xch,.xm,.xpay p:not(.t,.feeline),.bc){display:none}
+.big .feeline{font-size:5.4cqw;line-height:1.35;white-space:nowrap}
+.mo .shot .feeline{opacity:0}.mo .on .feeline{animation:xfade .3s 1.1s ease both}
 .big .xtabs{font-size:7.2cqw;white-space:nowrap}
-.big .xi{margin-top:.55em;font-size:8.6cqw}
+.big .xi{margin-top:.3em;font-size:8.6cqw}
 .big .xl{display:block;margin-top:.5em;font-size:7.2cqw}
 .big .xl span{display:block;line-height:1.5}
-.big .xo{margin-top:.8em;padding-top:.8em;font-size:8.6cqw}
-.big .xpay{margin-top:.8em}
+.big .xo{margin-top:.5em;padding-top:.5em;font-size:8.6cqw}
+.big .xpay{margin-top:.5em}
 .big .xpay .t{font-size:8cqw}
 .big .xpost{font-size:7.6cqw}
 @media(prefers-reduced-motion:reduce){.on *{animation:none!important}}

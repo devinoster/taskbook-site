@@ -59,20 +59,14 @@
 .xok svg.x{width:1.1em;height:1.1em;stroke-width:2.4}
 .xk{display:flex;align-items:center;justify-content:space-between;padding-top:.65em;font:700 max(12px,1em)/1.2 var(--gab)}
 .xk b{padding:.12em .35em .14em;border-radius:.32em;background:#F2C14E;font:800 1.55em/1.1 var(--gab);letter-spacing:-.02em}
-.xz{position:relative;display:grid;align-items:start}
-.xz>*{grid-area:1/1}
-.xz .x2,.xst .x2{visibility:visible;opacity:0}
 .xq{display:grid;gap:.6em;padding-top:.7em;font:700 max(12px,.98em)/1.25 var(--gab)}
 .xq .xbtn{font-size:1em}
-.xq .xz .x2{position:absolute;inset:0 0 auto}
-.xst{position:relative;display:grid}
-.xst>div{grid-area:1/1}
 
 /* earn list */
 .xf{display:flex;justify-content:space-between;align-items:baseline;gap:.3em;font:700 max(12px,1em)/1.25 var(--gab)}
 .xf i{font:600 max(10.5px,.82em)/1.2 var(--app);color:var(--deep)}
 .xf.c{margin-top:.55em;padding-bottom:.35em;border-bottom:.07em solid #DCE1DD;font:600 max(10.5px,.82em)/1.3 var(--app);color:var(--soft)}
-.xn{display:grid}.xn>span{grid-area:1/1}.xn>span+span{opacity:0}
+.xn{display:grid}.xn>span{grid-area:1/1}.xn>span:first-child{opacity:0}
 .xd{padding:.5em 0 .55em;border-bottom:.07em solid #DCE1DD;background:#fff;font-size:max(11px,.86em);line-height:1.35;color:var(--soft)}
 .xd .g{display:flex;justify-content:space-between;font:700 max(12.5px,1.18em)/1.25 var(--gab);color:#16231D}
 .xd .xok{margin-top:0;font-size:1em}
@@ -93,38 +87,54 @@
 .xa span{flex:1;height:2.4em;padding:0 .8em;border:.08em solid #5E6862;border-radius:1.2em;font-size:max(11px,.88em);line-height:2.3em;color:var(--soft)}
 .xa i{display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;background:#E9EDEA;color:var(--deep)}
 
-/* paid: the job is the star */
-.xpaid{background:#C9E2D3!important;padding-top:0}
-.xpaid .h{position:absolute;left:5.2cqw;top:17.5cqw;font:800 15.4cqw/.95 var(--gab);letter-spacing:-.025em}
-.xpaid .bag{position:absolute;left:1cqw;top:50.5cqw;width:89cqw;height:68.3cqw;transform-origin:50% 92%}
-.xpaid .bag svg{width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
-.xpaid .amt{position:absolute;left:47cqw;top:107cqw;width:39.5cqw;height:23.4cqw}
-.xpaid .amt b{display:block;border-radius:5.2cqw;background:#F2C14E;font:800 19.5cqw/22.6cqw var(--gab);height:100%;letter-spacing:-.035em;text-align:center;transform:rotate(-7deg)}
-.xpaid .sent{position:absolute;left:5.2cqw;right:5.2cqw;top:134cqw;font:700 max(12px,1em)/1.25 var(--gab)}
-.xpaid .f{position:absolute;left:5.2cqw;right:5.2cqw;bottom:6cqw;text-align:center}
-.xpaid .f p{margin-top:.6em;font-size:max(11px,.9em);font-weight:600;color:var(--deep)}
+/* the job is the star: posted, claimed, done and paid. Only paid is mint. The pay is dashed until it is sent. */
+.xstar,.xstar .mint{background:#EDF5F0!important}
+.xstar .mint{position:absolute;inset:0;background:#C9E2D3!important;opacity:0}
+.xstar.paid .mint{opacity:1}
+.xstar .xt{position:relative;height:8.4cqw}
+.xstar :is(.h,.bag,.amt,.say,.f){position:absolute}
+.xstar .h{left:5.2cqw;top:24.5cqw;font:800 15.4cqw/.95 var(--gab);letter-spacing:-.025em;white-space:nowrap}
+.xstar .bag{left:4cqw;top:54.5cqw;width:80cqw;height:61.3cqw;transform-origin:50% 92%}
+.xstar :is(.b,.b>div){position:absolute;inset:0}
+.xstar .b-color{overflow:hidden}
+.xstar .bag svg{width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.xstar .amt{left:50cqw;top:103.5cqw;width:37cqw;height:21.8cqw}
+.xstar .amt b{display:grid;place-items:center;height:100%;border-radius:5cqw;background:#F2C14E;font:800 18.3cqw/1 var(--gab);letter-spacing:-.035em;transform:rotate(-7deg)}
+.xstar .a-wait b{background:#fff;border:.8cqw dashed #16231D}
+.xstar .say{left:5.2cqw;right:5.2cqw;top:129cqw}
+.dj .xstar .say{top:122cqw}
+.still .f{display:none}
+.xstar .say p{font:700 max(12px,1em)/1.2 var(--gab)}
+.xstar .say small{display:block;margin-top:.3em;font-size:max(10.5px,.82em);line-height:1.3;color:var(--soft)}
+.xstar .f{left:5.2cqw;right:5.2cqw;bottom:4.5cqw}
+.xstar .f p{display:flex;flex-wrap:wrap;justify-content:space-between;height:1.4em;margin-top:.6em;overflow:hidden;font-size:max(10.5px,.82em);line-height:1.4;font-weight:600;color:var(--deep);white-space:nowrap}
+.xstar .f p.one{justify-content:center}
+.k1,.k2,.duo :is(.b-paper,.b-color,.b-marks,.a-sent){opacity:0}
+.da .b-paper{opacity:1}
+@container (max-width:265px){.et{display:none}}
+.ck{display:inline-grid}.ck>*{grid-area:1/1}
 
 /* two phones side by side leave little room: only the current step is named */
 .duo .xs span:not(.now){color:transparent}
 .duo .xs .now:last-child::before{margin-left:-1.3em}
-.still .xs{grid-template-columns:auto 1.25fr auto auto;font-size:max(10px,.66em);gap:.45em}
-.fin{display:none}
 .xa span{white-space:nowrap;overflow:hidden}
 /* larger text settings make the page text bigger, not the space around the phones smaller */
+@media(max-width:64em){.duo .xstar .bag{left:6cqw;top:54cqw;width:75cqw;height:57.5cqw}.duo .xstar .amt{top:98.5cqw}.da .xstar .say{top:122.5cqw}.dj .xstar .say{top:119cqw}}
 @media(max-width:47.99em){.duo{--dg:14px;--pw:min(calc((100vw - 46px)/2),256px)}}
-@media(max-width:23em){.duo :is(.bc,.j1 .xm,.xf.c>span+span){display:none}.duo .xch{grid-template-columns:repeat(2,1fr)}.duo .xch span:nth-child(3){display:none}}
+@media(max-width:23em){.duo .xstar .bag{left:8cqw;top:54cqw;width:71cqw;height:54.4cqw}.duo .xstar .amt{top:97cqw}.da .xstar .say{top:122cqw}.dj .xstar .say{top:115cqw}.duo .cs{display:none}.duo :is(.bc,.j1 .xm,.xf.c>span+span){display:none}.duo .xch{grid-template-columns:repeat(2,1fr)}.duo .xch span:nth-child(3){display:none}}
 
-/* the smallest phones, 320 wide: the same screens with fewer lines */
-@media(max-width:21em){
+/* the smallest phones, 320 to 358 wide: the same screens with fewer lines */
+@media(max-width:22.99em){.duo .xstar .bag{left:12cqw;top:52cqw;width:60cqw;height:46cqw}.duo .xstar .amt{top:85cqw}.da .xstar .say{top:109.5cqw}.dj .xstar .say{top:101.5cqw}.duo .xstar .say small+small{display:none}}
+@media(max-width:22.4em){
+
  .duo .xpay p:not(.t){font-size:10px;white-space:nowrap;text-wrap:nowrap}.duo .xpay .o{white-space:normal!important;text-wrap:wrap!important}
- .duo :is(.s0 .o,.s1 .o,.s2 .xy,.s2 .xm,.cs,.xf.c>span+span,.dbx){display:none}
+ .duo :is(.jp .xy,.jp .xm,.cs,.xf.c>span+span){display:none}
  .duo .xtabs{white-space:nowrap}.duo .xtabs *{font-size:11px;text-wrap:nowrap}.duo .j1 .xch{display:none}.duo .xa span{padding:0 .5em;font-size:10px}
  .duo .xb{gap:.35em;padding-top:.4em}.duo .xb :is(.in,.out){font-size:11px;padding-block:.35em .4em}.duo .xq{font-size:11.5px}
 }
 
 /* "How it works": each phone makes one move when you reach it, then stays finished. Nothing repeats while you look. */
 .still .xsheet{transform:none}
-.still .xs{margin-bottom:0}
 .xv{display:inline-grid;justify-items:end}
 .xv>*{grid-area:1/1}
 .xv>i{font-style:normal;opacity:0}
@@ -137,23 +147,29 @@
 @keyframes xin{from{opacity:0;transform:translateY(.25em)}to{opacity:1;transform:none}}
 @keyframes xfade{from{opacity:0}to{opacity:1}}
 @keyframes xpress{0%{transform:none}25%{transform:scale(.95)}100%{transform:none}}
-.mo .shot .amt{opacity:0}
-.mo .on .amt{animation:xdrop .75s .55s linear both}
-.mo .on .bag{animation:xbump .5s .8s var(--ease) both}
+.mo .shot .a-sent{opacity:0}
+.mo .on .a-sent{animation:xdrop .75s .55s linear both}
+.mo .on .paid .bag{animation:xbump .5s .8s var(--ease) both}
 @keyframes xdrop{0%{opacity:0;transform:translateY(-62cqw) rotate(-16deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}12%{opacity:1}46%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.4,1)}64%{transform:translateY(-6cqw) rotate(2deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}82%{transform:none;animation-timing-function:ease-out}90%{transform:translateY(-1.2cqw)}100%{opacity:1;transform:none}}
 @keyframes xbump{0%{transform:none}30%{transform:scale(1.025,.965)}100%{transform:none}}
-/* step 2: the steps open up once Alex claims, the finish line goes */
-.still .xsw,.still .spw{display:grid;grid-template-rows:1fr}
-.still .xsw>*,.still .spw>*{overflow:hidden}
-.still .spw{grid-template-rows:0fr}.still .spw>*{margin-top:0}
-.still .c0{opacity:0}.still .xz .c1{opacity:1}
-.mo .shot .xsw{grid-template-rows:0fr;opacity:0}.mo .shot .spw{grid-template-rows:1fr}
-.mo .shot .c0{opacity:1}.mo .shot .xz .c1{opacity:0}
-.mo .on .xclaim{animation:xpress .45s .8s var(--ease) both}
-.mo .on .c0{animation:xout .14s 1s ease both}.mo .on .xz .c1{animation:xfade .24s 1.14s ease both}
-.mo .on .spw{animation:xshut .4s 1s var(--ease) both}
-.mo .on .xsw{animation:xopen .5s 1s var(--ease) both}
-@keyframes xopen{from{grid-template-rows:0fr;opacity:0}to{grid-template-rows:1fr;opacity:1}}
-@keyframes xshut{from{grid-template-rows:1fr;opacity:1}to{grid-template-rows:0fr;opacity:0}}
+/* step 2: Alex taps Claim, and the screen becomes "Lunch is yours." */
+.pre{position:absolute;inset:0;opacity:0}
+.mo .shot .pre{opacity:1}.mo .shot .yo{opacity:0}
+.mo .on .xclaim{animation:xpress .45s .9s var(--ease) both}
+.mo .on .pre{animation:xout .16s 1.15s ease both}
+.mo .on .yo{animation:xfade .28s 1.3s ease both}
+/* step 1: one idea, big words */
+.big{padding-top:17cqw!important}
+.big :is(.xt,.xch,.xm,.xpay p:not(.t),.bc){display:none}
+.big .xtabs{font-size:7.2cqw;white-space:nowrap}
+.big .xi{margin-top:.55em;font-size:8.6cqw}
+.big .xl{display:block;margin-top:.5em;font-size:7.2cqw}
+.big .xl span{display:block;line-height:1.5}
+.big .xo{margin-top:.8em;padding-top:.8em;font-size:8.6cqw}
+.big .xpay{margin-top:.8em}
+.big .xpay .t{font-size:8cqw}
+.big .xpost{font-size:7.6cqw}
 @media(prefers-reduced-motion:reduce){.on *{animation:none!important}}
 body:has(.demo.paused) .shot.on *{animation-play-state:running!important;animation-delay:0s!important;animation-duration:1ms!important}
+/* very large text: the menu button stays beside the logo */
+.hdr{flex-wrap:nowrap}.hdr .brand{min-width:0;font-size:min(1.5rem,7.6vw)}.hdr .brand img{width:min(2.2rem,11.2vw)}

@@ -69,17 +69,17 @@
   }
 
   /* ---------- Hero: two phones, one story (timeline in seconds). The screens are the app's own ---------- */
-  const DL = 20;
-  const STEP = [0, 3.0, 7.0, 11.2, 14.1];    // captions 1-5
-  const FILL = [3.0, 7.0, 11.2, 14.1, 18.4];  // when each progress bar is full
-  const RESET = 19.0;                         // both screens fade back to the start
-  const DSTILL = 17.5;                        // reduced motion: confirmed and paid, both phones
+  const DL = 21.2;
+  const STEP = [0, 3.0, 7.0, 12.3, 15.2];     // captions 1-5
+  const FILL = [3.0, 7.0, 12.3, 15.2, 19.6];  // when each progress bar is full
+  const RESET = 20.2;                         // both screens fade back to the start
+  const DSTILL = 18.7;                        // reduced motion: confirmed and paid, both phones
   /* who acts: one phone at a time, the other shrinks a little */
-  const ACT = [[2.6, 'a'], [5.3, 'j'], [7.0, 'a'], [8.75, 'j'], [9.85, 'a'], [12.95, 'j'], [14.9, 'a'], [RESET, 'j']];
-  const BB = [7.85, 9.0, 10.15];              // chat: Alex, Jordan, Alex. Each bubble lands on both phones at once
-  const TJ = [['post', 1.0], ['ban', 6.2], ['conf', 14.3]], TA = [['card', 3.35], ['claim', 4.7], ['done', 12.2]];
-  const CLAIM = 4.82, DONE = 12.32, CHARGE = 12.95, SURE = 14.42;
-  const PAID = 15.0, DROP = PAID + .42;       // Alex's last screen, then the $12 lands on the bag
+  const ACT = [[2.6, 'a'], [5.2, 'j'], [7.0, 'a'], [9.85, 'j'], [10.95, 'a'], [14.0, 'j'], [16.0, 'a'], [RESET, 'j']];
+  const BB = [8.95, 10.1, 11.25];             // chat: Alex, Jordan, Alex. Each bubble lands on both phones at once
+  const TJ = [['post', 1.0], ['msg', 6.25], ['conf', 15.4]], TA = [['card', 3.35], ['claim', 4.7], ['start', 7.35], ['done', 13.05]];
+  /* what changes a screen: Claim, Jordan's page hears of it, Start, Done, the charge, Confirm, and the pay */
+  const CLAIM = 4.82, HEARD = 5.2, START = 7.47, DONE = 13.17, CHARGE = 14.0, SURE = 15.52, PAID = 16.1, DROP = PAID + .42;
   function level(t, who) {
     let v = who === 'j' ? 1 : 0;
     for (const [a, w] of ACT) {
@@ -97,24 +97,25 @@
       return { p, scr, s, w: s('.xw'), bbs: [...scr.querySelectorAll('.bb')], tap: s('.dtap') };
     };
     const J = side('.dj'), A = side('.da');
+    const ks = (s, c) => [0, 1, 2].map(i => s(c + '.k' + i));
+    const star = S => ({ el: S.s('.xstar'), h: ks(S.s, '.h'), say: ks(S.s, '.say'), f: ks(S.s, '.f') });
     const el = {
-      j1: J.s('.j1'), j2: J.s('.j2'), j3: J.s('.j3'), post: J.s('.xpost'), conf: J.s('.xconfirm'), ban: J.s('.dban'),
-      js: [J.s('.s0'), J.s('.s1'), J.s('.s2')], q0: J.s('.q0'), q1: J.s('.q1'),
-      a1: A.s('.a1'), a2: A.s('.a2'), a4: A.s('.a4'), list: A.s('.lst'), sheet: A.s('.xsheet'),
+      j1: J.s('.j1'), j2: J.s('.j2'), j3: J.s('.j3'), jp: J.s('.jp'), js: star(J), ck: ks(J.s, '.ck>').slice(0, 2),
+      post: J.s('.xpost'), msg: J.s('.xmsg'), conf: J.s('.xconfirm'),
+      dash: J.s('.b-dash'), jpaper: J.s('.b-paper'), jcolor: J.s('.b-color'),
+      a0: A.s('.a0'), a1: A.s('.a1'), a2: A.s('.a2'), busy: A.s('.ast'), as: star(A), list: A.s('.lst'), sheet: A.s('.xsheet'),
       fresh: A.s('.new'), others: [...A.scr.querySelectorAll('.oth')], m0: A.s('.xn>span'), m1: A.s('.xn>span+span'),
-      claim: A.s('.xclaim'), done: A.s('.xdone'), xsw: A.s('.xsw'), steps: [...A.scr.querySelectorAll('.xs span')],
-      mid: A.s('.mid'), spw: A.s('.spw'), rest: A.s('.rest'), c: [A.s('.c0'), A.s('.c1'), A.s('.c2'), A.s('.c3')],
-      h: A.s('.h'), bag: A.s('.bag'), amt: A.s('.amt'), sent: A.s('.sent'), f: A.s('.f'),
+      claim: A.s('.xclaim'), start: A.s('.xstart'), done: A.s('.xdone'),
+      mint: A.s('.mint'), bag: A.s('.bag'), acolor: A.s('.b-color'), marks: A.s('.b-marks'), wait: A.s('.a-wait'), sent: A.s('.a-sent'),
       clocks: qa('.dsb>span:first-child'), caps: qa('.dc'), bars: qa('.dbars b')
     };
     const W = writer(), { tf, op, vis } = W;
     let M = null;
     function measure() {
-      const hs = el.xsw.offsetHeight, hp = el.spw.offsetHeight, up = (p, d) => [p[0], p[1] - d];
       M = {
-        hs, hp, w: J.p.offsetWidth, sh: A.scr.offsetHeight, drop: el.others[0].offsetTop - el.fresh.offsetTop,
-        tj: { post: at(el.post, J.scr), ban: at(el.ban, J.scr), conf: at(el.conf, J.scr) },
-        ta: { card: at(el.fresh, A.scr), claim: up(at(el.claim, A.scr), hs), done: up(at(el.done, A.scr), hp) }
+        w: J.p.offsetWidth, sh: A.scr.offsetHeight, drop: el.others[0].offsetTop - el.fresh.offsetTop,
+        tj: { post: at(el.post, J.scr), msg: at(el.msg, J.scr), conf: at(el.conf, J.scr) },
+        ta: { card: at(el.fresh, A.scr), claim: at(el.claim, A.scr), start: at(el.start, A.scr), done: at(el.done, A.scr) }
       };
       W.clear();
     }
@@ -142,7 +143,11 @@
       const a = i ? FADE(seg(t, times[i - 1] + .14, .22)) : 1, b = i < times.length ? 1 - FADE(seg(t, times[i], .14)) : 1;
       op(n, a * b);
     });
-    const rise = (n, dt) => { op(n, FADE(seg(dt, 0, .24))); tf(n, `translateY(${r4(1 - glide(dt, .5))}em)`); };
+    const out = (t, a) => 1 - FADE(seg(t, a, .14)), come = (t, a) => FADE(seg(t, a + .14, .22));
+    const words = (s, times, t) => { swap(s.h, times, t); swap(s.say, times, t); swap(s.f, times, t); };
+    /* the drawing is filled in from the left, as in the app */
+    const wipe = (n, k) => { op(n, k > 0 ? 1 : 0); tf(n, `translateX(${r4(-100 * (1 - k))}%)`); tf(n.firstElementChild, `translateX(${r4(100 * (1 - k))}%)`); };
+    const run = (t, a, d) => 1 - (1 - seg(t, a, d)) ** 2;
 
     function render(now) {
       if (!M || !M.w) measure();
@@ -153,20 +158,20 @@
       op(J.w, fade); op(A.w, fade);
       tf(J.p, `scale(${r4(.97 + .03 * level(now, 'j'))})`); tf(A.p, `scale(${r4(.97 + .03 * level(now, 'a'))})`);
 
-      /* Jordan: the form, the task page, the alert, the chat, back to the page, confirm */
-      down(el.post, t, 1.0);
-      const p1 = glide(t - 1.16, .52), p2 = glide(t - 6.38, .52) - glide(t - CHARGE, .52);
+      /* Jordan: the form, posted, claimed, the chat, did it arrive, confirmed */
+      down(el.post, t, 1.0); down(el.msg, t, 6.25); down(el.conf, t, 15.4);
+      const p1 = glide(t - 1.16, .52), p2 = glide(t - 6.42, .52) - glide(t - CHARGE, .52);
       if (p2 > 0) { vis(el.j1, false); over(el.j3, el.j2, p2); }
       else { over(el.j1, el.j3, p1); vis(el.j2, false); }
-      swap(el.js, [5.3, 7.4], t);
-      const bd = bounce(t - 5.3, .52, .8), bu = glide(t - 6.34, .46);
-      tf(el.ban, `translateY(${r4(-170 + 170 * bd - 180 * bu)}%)`); vis(el.ban, t > 5.3 && t < 7.0);
+      words(el.js, [HEARD, 12.6], t);                       // the third one waits behind the chat
+      wipe(el.dash, run(t, 1.5, .9) * (t < HEARD + .4 ? 1 : 0));
+      op(el.jpaper, FADE(seg(t, HEARD + .1, .28))); wipe(el.jcolor, run(t, CHARGE + .4, .7));
+      op(el.js.el, out(t, SURE)); op(el.jp, come(t, SURE));
+      swap(el.ck, [START], t);
       chat(J, t);
-      down(el.conf, t, 14.3); op(el.conf, 1 - FADE(seg(t, SURE, .16)));
-      swap([el.q0, el.q1], [SURE], t);
       taps(J, TJ, M.tj, t);
 
-      /* Alex: the list, the new task, its page, claim, chat, mark done, paid */
+      /* Alex: the list, the new task, claimed, started, the chat, dropped off, paid */
       const sp = glide(t - 3.5, .54);
       tf(el.sheet, `translateX(${r4(101 * (1 - sp))}%)`); tf(el.list, `translateX(${r4(-30 * sp)}%)`);
       const room = glide(t - 2.3, .46), lf = bounce(t - 2.46, .46, .7);
@@ -174,38 +179,32 @@
       op(el.fresh, FADE(seg(t, 2.46, .16)));
       tf(el.fresh, `scale(${r4((.94 + .06 * lf) * (1 - .03 * press(t, 3.35)))})`);
       swap([el.m0, el.m1], [2.46], t);
-      down(el.claim, t, 4.7); down(el.done, t, 12.2);
-      const open = glide(t - CLAIM - .04, .46);        // the page makes room for the steps, as in the app
-      op(el.xsw, FADE(seg(t, CLAIM + .14, .24)));
-      tf(el.mid, `translateY(${r4(-M.hs * (1 - open))}px)`);
-      tf(el.rest, `translateY(${r4(-M.hs + (M.hs - M.hp) * open)}px)`);
-      op(el.spw, 1 - FADE(seg(t, CLAIM, .12)));
-      const st = t >= DONE ? 3 : t >= 7.8 ? 2 : 1;
-      el.steps.forEach((n, i) => { const c = i < st ? 'was' : i === st ? 'now' : ''; if (n.className !== c) n.className = c; });
-      swap(el.c, [CLAIM, 7.8, DONE], t);
-      const a2 = glide(t - 7.1, .52) - glide(t - 11.2, .52);
-      over(el.a1, el.a2, a2);
+      down(el.claim, t, 4.7); down(el.start, t, 7.35); down(el.done, t, 13.05);
+      op(el.a1, out(t, CLAIM));
+      op(el.as.el, t < 10 ? come(t, CLAIM) * out(t, START) : come(t, DONE));
+      op(el.busy, come(t, START) * out(t, DONE));
+      over(el.a0, el.a2, glide(t - 8.2, .52) - glide(t - 12.3, .52));
       chat(A, t);
-      const clock = t >= 11.2 ? '5:35' : '5:10';
+      words(el.as, [10, PAID], t);                          // the second one waits behind the chat
+      wipe(el.acolor, run(t, DONE + .3, .7));
+      const clock = t >= 12.3 ? '5:35' : '5:10';
       el.clocks.forEach(n => { if (n.textContent !== clock) n.textContent = clock; });
       taps(A, TA, M.ta, t);
 
-      /* paid: the screen comes up, the $12 drops onto the bag and the bag feels it */
-      const up = glide(t - PAID, .5);
-      vis(el.a4, up > 0); tf(el.a4, `translateY(${r4(101 * (1 - up))}%)`);
+      /* paid: the page turns mint, the $12 drops onto the bag and the bag feels it */
+      op(el.mint, FADE(seg(t, PAID, .4))); op(el.wait, out(t, PAID));
       const fall = seg(t, DROP, .3), hit = t - DROP - .3;
       const hop = hit > 0 ? Math.abs(Math.sin(Math.min(hit / .3, 2) * Math.PI)) * (hit < .3 ? .09 : .025) : 0;
-      op(el.amt, FADE(seg(t, DROP, .08)));
-      tf(el.amt, `translateY(${r4((-.42 * (1 - fall * fall) - (hit < .6 ? hop * .6 : 0)) * M.sh)}px) rotate(${r4(-14 * (1 - fall))}deg)`);
+      op(el.sent, FADE(seg(t, DROP, .08)));
+      tf(el.sent, `translateY(${r4((-.42 * (1 - fall * fall) - (hit < .6 ? hop * .6 : 0)) * M.sh)}px) rotate(${r4(-14 * (1 - fall))}deg)`);
       const sq = hit > 0 ? Math.exp(-hit * 7) * Math.sin(hit * 20) : 0;
-      tf(el.bag, `scale(${r4(1 + .035 * sq)},${r4(1 - .055 * sq)})`);
-      rise(el.sent, t - DROP - .5); rise(el.f, t - DROP - .62);
+      tf(el.bag, `scale(${r4(1 + .035 * sq)},${r4(1 - .055 * sq)})`); op(el.marks, FADE(seg(hit, 0, .2)));
 
       /* caption and progress */
       const last = el.caps.length - 1;
       el.caps.forEach((c, i) => {
-        const out = 1 - FADE(seg(now, i < last ? STEP[i + 1] : RESET, .24));
-        const v = i === 0 ? Math.max(out, FADE(seg(now, RESET + .4, .4))) : FADE(seg(now, STEP[i] + .16, .36)) * out;
+        const gone = 1 - FADE(seg(now, i < last ? STEP[i + 1] : RESET, .24));
+        const v = i === 0 ? Math.max(gone, FADE(seg(now, RESET + .4, .4))) : FADE(seg(now, STEP[i] + .16, .36)) * gone;
         op(c, v); tf(c, `translateY(${r4((1 - v) * .3)}em)`);
       });
       el.bars.forEach((b, i) => {

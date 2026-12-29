@@ -15,3 +15,5 @@
 .one .top .cta+.lede{font-size:1rem;margin-top:1.75rem}
 .eyebrow{font-weight:600;color:var(--butter);margin-bottom:1rem}
 [id]{scroll-margin-top:1.5rem}
+/* very large text: the menu button stays beside the logo */
+.hdr{flex-wrap:nowrap}.hdr .brand{min-width:0;font-size:min(1.5rem,7.6vw)}.hdr .brand img{width:min(2.2rem,11.2vw)}

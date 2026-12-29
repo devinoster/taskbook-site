@@ -1,0 +1,17 @@
+/* The other pages, on top of front.css. The home page does not load this file. */
+.page .top .lede{color:var(--foil2)}
+.page .top a:not(.btn){color:inherit}
+/* the legal text starts on the paper, under the cover */
+.page .early{margin-top:clamp(2rem,4vw,3rem)}
+.page .early svg{color:var(--moss)}
+.pair>section>h2,.help>section>h2{margin-bottom:1rem}
+.wide li{padding-left:.15rem}
+/* five parts in two columns: the last one takes the full line */
+@media(min-width:60.01em){.pair>section:last-child:nth-child(odd){grid-column:1/-1}.pair>section:last-child:nth-child(odd)>*{max-width:44rem}}
+/* one short message: the cover fills the screen */
+.one{padding-bottom:0}
+.one .top{display:grid;align-items:center;min-height:min(44rem,78vh);min-height:min(44rem,78svh)}
+.one .top>.w{width:100%}
+.one .top .cta+.lede{font-size:1rem;margin-top:1.75rem}
+.eyebrow{font-weight:600;color:var(--butter);margin-bottom:1rem}
+[id]{scroll-margin-top:1.5rem}

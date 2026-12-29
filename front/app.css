@@ -1,0 +1,159 @@
+/* The phones on the home page, drawn from the real app's screens. Loaded by the home page only, after front.css.
+   Words, order, colours and lettering come from the app. Sizes are bigger, so they read on a small phone. */
+/* Gabarito, the app's lettering, SIL Open Font License 1.1 (/Gabarito-OFL.txt) */
+@font-face{font-family:Gabarito;src:url(../Gabarito.woff2) format("woff2");font-display:swap;font-weight:400 900}
+.demo,.still{--app:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;--gab:Gabarito,system-ui,sans-serif;--deep:#245A45;--grey:#F2F4F2;--mint:#DDF1E4;--soft:#4A5852}
+.phone .dscr{font-family:var(--app);letter-spacing:-.012em;color:#16231D}
+.phone .dsb{background:none}
+.phone .disl{background:transparent;box-shadow:0 0 0 .3cqw #16231d2e}
+.dscr :is(.xs,.xh,.xf,.xn>span,.xe small,.xpay .t){text-wrap:nowrap;white-space:nowrap}
+.xw,.xw>.dvw{position:absolute;inset:0}
+.x2{visibility:hidden}
+.phone svg.x{flex:none;width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* top bar, tabs */
+.xt{flex:none;display:flex;align-items:center;gap:.35em;height:2.3em;padding:0 .8em;color:var(--deep);font-weight:600;font-size:max(11px,.92em)}
+.xt b{font-weight:600}
+.xt img{width:1.55em;height:1.55em;border-radius:.38em}
+.xt .n{font:800 1.12em/1 var(--gab);color:#16231D;letter-spacing:-.02em}
+.xt svg.x{color:#16231D}
+.xt .p{margin-left:auto}
+.xt .r{margin-left:auto}
+.xtabs{flex:none;display:grid;grid-template-columns:1fr 1fr;margin:.15em .8em 0;border-bottom:.07em solid #DCE1DD;font:700 max(12px,1em)/1 var(--gab);color:var(--soft);text-align:center}
+.xtabs span{padding:.6em 0 .55em;border-radius:.6em .6em 0 0}
+.xtabs .s{background:var(--mint);color:var(--deep);box-shadow:inset 0 -.17em 0 var(--deep);border-radius:.6em}
+.xp{flex:1;display:flex;flex-direction:column;min-height:0;padding:.55em .8em 0}
+.xg{font-family:var(--gab);font-weight:700;letter-spacing:-.005em}
+
+/* post form */
+.xch{display:grid;grid-template-columns:repeat(3,auto);gap:.35em;font-size:max(10px,.8em);font-weight:600;color:var(--soft);text-align:center}
+.xch span{padding:.55em .2em;border-radius:.7em;background:var(--grey)}
+.xch .s{background:var(--mint);color:var(--deep)}
+.xi{margin-top:.6em;font:700 max(12px,1em)/1.2 var(--gab)}
+.xm{font-size:max(11px,.86em);line-height:1.35;color:var(--soft)}
+.xl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1em .5em;margin-top:.3em;font-size:max(11px,.88em);line-height:1.35;font-weight:600;color:var(--deep)}
+.xo{display:flex;align-items:center;justify-content:space-between;margin-top:.5em;padding-top:.5em;border-top:.07em solid #DCE1DD;font:700 max(12px,1em)/1.2 var(--gab)}
+.xbox{display:grid;place-items:center end;width:3.1em;height:1.75em;padding-right:.5em;border:.08em solid #5E6862;border-radius:.6em;font-size:1.15em}
+.xpay{margin-top:.6em;padding:.55em .65em .6em;border-radius:.85em;background:var(--grey)}
+.xpay p{display:flex;justify-content:space-between;align-items:baseline;gap:.3em;font-size:max(11px,.86em);line-height:1.5;color:var(--soft)}
+.xpay p b{font-weight:600;color:#16231D}
+.xpay .t{font:700 max(10.8px,.85em)/1.5 var(--gab);color:#16231D;white-space:nowrap}
+.xpay .t b.l{font:inherit;letter-spacing:0}
+.xpay .t b{font:800 1.2em/1.1 var(--gab);letter-spacing:-.02em}
+.xpay .o{display:block;margin-top:.2em;font-size:max(10.5px,.82em);line-height:1.3}
+.xbtn{flex:none;display:grid;place-items:center;height:2.7em;border-radius:.85em;background:#16231D;color:#fff;font:700 max(12px,1em)/1 var(--gab)}
+.xp>.xbtn.xpost{margin-top:.7em}
+
+/* task page */
+.xh{font:800 1.75em/1.05 var(--gab);letter-spacing:-.02em;white-space:nowrap}
+.xs{display:grid;grid-template-columns:repeat(4,1fr);gap:.4em;margin-top:.8em;font-size:max(10px,.72em);line-height:1.2;color:var(--soft);white-space:nowrap}
+.xs span{border-top:.24em solid #DCE1DD;padding-top:.4em}
+.xs span::before{content:none;margin-right:.2em}
+.xs .was,.xs .now{border-color:var(--moss);color:var(--deep)}
+.xs .was::before{content:"✓"}
+.xs .now{font-weight:700}
+.xs .now::before{content:"";display:inline-block;width:.62em;height:.62em;border:.11em solid currentColor;border-radius:50%}
+.xy{margin-top:.6em;font:700 max(12px,.98em)/1.25 var(--gab)}
+.xy+.xm{margin-top:.15em}
+.xok{display:flex;align-items:center;gap:.25em;margin-top:.15em;font-size:max(11px,.86em);line-height:1.35;font-weight:600;color:var(--deep)}
+.xok svg.x{width:1.1em;height:1.1em;stroke-width:2.4}
+.xk{display:flex;align-items:center;justify-content:space-between;padding-top:.65em;font:700 max(12px,1em)/1.2 var(--gab)}
+.xk b{padding:.12em .35em .14em;border-radius:.32em;background:#F2C14E;font:800 1.55em/1.1 var(--gab);letter-spacing:-.02em}
+.xz{position:relative;display:grid;align-items:start}
+.xz>*{grid-area:1/1}
+.xz .x2,.xst .x2{visibility:visible;opacity:0}
+.xq{display:grid;gap:.6em;padding-top:.7em;font:700 max(12px,.98em)/1.25 var(--gab)}
+.xq .xbtn{font-size:1em}
+.xq .xz .x2{position:absolute;inset:0 0 auto}
+.xst{position:relative;display:grid}
+.xst>div{grid-area:1/1}
+
+/* earn list */
+.xf{display:flex;justify-content:space-between;align-items:baseline;gap:.3em;font:700 max(12px,1em)/1.25 var(--gab)}
+.xf i{font:600 max(10.5px,.82em)/1.2 var(--app);color:var(--deep)}
+.xf.c{margin-top:.55em;padding-bottom:.35em;border-bottom:.07em solid #DCE1DD;font:600 max(10.5px,.82em)/1.3 var(--app);color:var(--soft)}
+.xn{display:grid}.xn>span{grid-area:1/1}.xn>span+span{opacity:0}
+.xd{padding:.5em 0 .55em;border-bottom:.07em solid #DCE1DD;background:#fff;font-size:max(11px,.86em);line-height:1.35;color:var(--soft)}
+.xd .g{display:flex;justify-content:space-between;font:700 max(12.5px,1.18em)/1.25 var(--gab);color:#16231D}
+.xd .xok{margin-top:0;font-size:1em}
+.xsheet{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;padding-top:14cqw;background:#fff;box-shadow:-.06em 0 0 #0000000f;transform:translateX(101%);will-change:transform}
+
+/* chat */
+.xc{flex:none;display:flex;justify-content:space-between;align-items:center;height:2.2em;padding:0 .8em;font-size:max(11px,.92em);font-weight:600;color:var(--deep)}
+.xc span{font-weight:400}
+.xe{flex:none;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:.55em;padding:.2em .8em .6em;border-bottom:.07em solid #DCE1DD;line-height:1.2}
+.xe i{grid-row:1/3;display:grid;place-items:center;width:2.2em;height:2.2em;border-radius:50%;background:#E9EDEA;font:700 .95em/1 var(--gab)}
+.xe b{font:700 max(12px,1em)/1.2 var(--gab)}
+.xe small{font-size:max(10px,.76em);color:var(--soft);white-space:nowrap}
+.xb{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:.5em;min-height:0;padding:.7em .8em 0}
+.xb .d{align-self:center;font-size:max(10px,.72em);font-weight:600;color:var(--soft)}
+.xb .in,.xb .out{max-width:88%;padding:.5em .7em .55em;border-radius:1em 1em 1em .3em;background:var(--grey);font-size:max(12px,1em);line-height:1.28;transform-origin:0 100%}
+.xb .out{align-self:flex-end;border-radius:1em 1em .3em 1em;background:var(--moss);color:#fff;transform-origin:100% 100%}
+.xa{flex:none;display:flex;align-items:center;gap:.4em;padding:0 .8em 1.9em}
+.xa span{flex:1;height:2.4em;padding:0 .8em;border:.08em solid #5E6862;border-radius:1.2em;font-size:max(11px,.88em);line-height:2.3em;color:var(--soft)}
+.xa i{display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;background:#E9EDEA;color:var(--deep)}
+
+/* paid: the job is the star */
+.xpaid{background:#C9E2D3!important;padding-top:0}
+.xpaid .h{position:absolute;left:5.2cqw;top:17.5cqw;font:800 15.4cqw/.95 var(--gab);letter-spacing:-.025em}
+.xpaid .bag{position:absolute;left:1cqw;top:50.5cqw;width:89cqw;height:68.3cqw;transform-origin:50% 92%}
+.xpaid .bag svg{width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.xpaid .amt{position:absolute;left:47cqw;top:107cqw;width:39.5cqw;height:23.4cqw}
+.xpaid .amt b{display:block;border-radius:5.2cqw;background:#F2C14E;font:800 19.5cqw/22.6cqw var(--gab);height:100%;letter-spacing:-.035em;text-align:center;transform:rotate(-7deg)}
+.xpaid .sent{position:absolute;left:5.2cqw;right:5.2cqw;top:134cqw;font:700 max(12px,1em)/1.25 var(--gab)}
+.xpaid .f{position:absolute;left:5.2cqw;right:5.2cqw;bottom:6cqw;text-align:center}
+.xpaid .f p{margin-top:.6em;font-size:max(11px,.9em);font-weight:600;color:var(--deep)}
+
+/* two phones side by side leave little room: only the current step is named */
+.duo .xs span:not(.now){color:transparent}
+.duo .xs .now:last-child::before{margin-left:-1.3em}
+.still .xs{grid-template-columns:auto 1.25fr auto auto;font-size:max(10px,.66em);gap:.45em}
+.fin{display:none}
+.xa span{white-space:nowrap;overflow:hidden}
+/* larger text settings make the page text bigger, not the space around the phones smaller */
+@media(max-width:47.99em){.duo{--dg:14px;--pw:min(calc((100vw - 46px)/2),256px)}}
+@media(max-width:23em){.duo :is(.bc,.j1 .xm,.xf.c>span+span){display:none}.duo .xch{grid-template-columns:repeat(2,1fr)}.duo .xch span:nth-child(3){display:none}}
+
+/* the smallest phones, 320 wide: the same screens with fewer lines */
+@media(max-width:21em){
+ .duo .xpay p:not(.t){font-size:10px;white-space:nowrap;text-wrap:nowrap}.duo .xpay .o{white-space:normal!important;text-wrap:wrap!important}
+ .duo :is(.s0 .o,.s1 .o,.s2 .xy,.s2 .xm,.cs,.xf.c>span+span,.dbx){display:none}
+ .duo .xtabs{white-space:nowrap}.duo .xtabs *{font-size:11px;text-wrap:nowrap}.duo .j1 .xch{display:none}.duo .xa span{padding:0 .5em;font-size:10px}
+ .duo .xb{gap:.35em;padding-top:.4em}.duo .xb :is(.in,.out){font-size:11px;padding-block:.35em .4em}.duo .xq{font-size:11.5px}
+}
+
+/* "How it works": each phone makes one move when you reach it, then stays finished. Nothing repeats while you look. */
+.still .xsheet{transform:none}
+.still .xs{margin-bottom:0}
+.xv{display:inline-grid;justify-items:end}
+.xv>*{grid-area:1/1}
+.xv>i{font-style:normal;opacity:0}
+.mo .shot .xv>i{opacity:1}.mo .shot .xv>b,.mo .shot .xv>span{opacity:0}
+.mo .shot .xbox .xv>b{opacity:0}
+.mo .on .xv>i{animation:xout .16s .75s ease both}
+.mo .on .xv>b,.mo .on .xv>span{animation:xin .42s .85s var(--spring) both}
+.mo .on .xbox .xv>i{animation-delay:.4s}.mo .on .xbox .xv>b{animation-delay:.5s}
+@keyframes xout{from{opacity:1}to{opacity:0}}
+@keyframes xin{from{opacity:0;transform:translateY(.25em)}to{opacity:1;transform:none}}
+@keyframes xfade{from{opacity:0}to{opacity:1}}
+@keyframes xpress{0%{transform:none}25%{transform:scale(.95)}100%{transform:none}}
+.mo .shot .amt{opacity:0}
+.mo .on .amt{animation:xdrop .75s .55s linear both}
+.mo .on .bag{animation:xbump .5s .8s var(--ease) both}
+@keyframes xdrop{0%{opacity:0;transform:translateY(-62cqw) rotate(-16deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}12%{opacity:1}46%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.4,1)}64%{transform:translateY(-6cqw) rotate(2deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}82%{transform:none;animation-timing-function:ease-out}90%{transform:translateY(-1.2cqw)}100%{opacity:1;transform:none}}
+@keyframes xbump{0%{transform:none}30%{transform:scale(1.025,.965)}100%{transform:none}}
+/* step 2: the steps open up once Alex claims, the finish line goes */
+.still .xsw,.still .spw{display:grid;grid-template-rows:1fr}
+.still .xsw>*,.still .spw>*{overflow:hidden}
+.still .spw{grid-template-rows:0fr}.still .spw>*{margin-top:0}
+.still .c0{opacity:0}.still .xz .c1{opacity:1}
+.mo .shot .xsw{grid-template-rows:0fr;opacity:0}.mo .shot .spw{grid-template-rows:1fr}
+.mo .shot .c0{opacity:1}.mo .shot .xz .c1{opacity:0}
+.mo .on .xclaim{animation:xpress .45s .8s var(--ease) both}
+.mo .on .c0{animation:xout .14s 1s ease both}.mo .on .xz .c1{animation:xfade .24s 1.14s ease both}
+.mo .on .spw{animation:xshut .4s 1s var(--ease) both}
+.mo .on .xsw{animation:xopen .5s 1s var(--ease) both}
+@keyframes xopen{from{grid-template-rows:0fr;opacity:0}to{grid-template-rows:1fr;opacity:1}}
+@keyframes xshut{from{grid-template-rows:1fr;opacity:1}to{grid-template-rows:0fr;opacity:0}}
+@media(prefers-reduced-motion:reduce){.on *{animation:none!important}}
+body:has(.demo.paused) .shot.on *{animation-play-state:running!important;animation-delay:0s!important;animation-duration:1ms!important}

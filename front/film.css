@@ -1,0 +1,71 @@
+/* The phones on the home page: Taskbook's original animation with the map. Loaded by the home page only, after front.css.
+   Jordan posts, the task flies to a pin on Alex's map, Alex claims it, they chat, done. */
+
+/* map */
+.dmap{position:relative;flex:1;overflow:hidden;background:#EFF3F0}
+.dmap>svg{position:absolute;inset:0;width:100%;height:100%}
+.dpa{position:absolute;width:0;height:0}
+.dq1{left:52%;top:47%}.dq2{left:38%;top:19%}.dq3{left:62%;top:74%}
+.ddot{position:absolute;left:-.4em;top:-.4em;width:.8em;height:.8em;border-radius:50%;background:var(--moss);box-shadow:0 0 0 .16em #fff}
+.dring{position:absolute;left:-.5em;top:-.5em;width:1em;height:1em;border-radius:50%;background:var(--moss);opacity:0}
+.dpin{position:absolute;left:0;bottom:.85em;width:max-content;display:flex;flex-direction:column;align-items:center;padding:.35em .6em .4em;border-radius:.7em;background:#fff;box-shadow:0 0 0 .06em #00000012,0 .2em .7em -.15em #16231d38;transform:translateX(-50%);transform-origin:50% calc(100% + .85em);white-space:nowrap;text-align:center;line-height:1.2}
+.dpin::after{content:"";position:absolute;top:100%;left:50%;margin-left:-.3em;border:.3em solid transparent;border-top-color:#fff}
+.dpin b{font-size:max(10.5px,.86em);font-weight:600}
+.dpp{display:grid;font-size:max(10.5px,.82em);color:var(--muted)}
+.dpp>span{grid-area:1/1}
+.dhot{z-index:2;padding:.45em .8em .5em;background:var(--ink);color:#fff}
+.dhot::after{border-top-color:var(--ink)}
+.dhot b{font-size:max(12px,1em);color:#fff}
+.dhot .dpp{font-size:max(11px,.86em);color:#D5DFD9}
+
+/* the task card that slides up over the map */
+.dsheet{top:auto;right:0;left:0;bottom:0;padding:.45em .75em 1.9em;border-radius:1.4em 1.4em 0 0;box-shadow:0 0 0 .06em #00000012,0 -.4em 1.6em -.4em #16231d2e;transform:translateY(105%)}
+.dgrab{display:block;width:2.4em;height:.28em;margin:0 auto .55em;border-radius:.14em;background:#D3D9D5}
+.dcard.dnear{padding:.7em .8em .8em;box-shadow:inset 0 0 0 .12em var(--moss)}
+.dnear .dtt{margin-top:0}
+.dwalk{display:flex;align-items:center;gap:.25em;margin-top:.3em;font-size:max(11px,.86em);color:var(--ink2)}
+.dwalk svg{width:1.25em;height:1.25em;color:var(--muted)}
+.dget{width:fit-content;margin-top:.5em;padding:.22em .65em;border-radius:999px;background:var(--butter);font-size:max(11px,.92em);font-weight:600}
+.dclaim{margin-top:.65em;height:2.55em}
+.drows .sent{justify-content:center;white-space:nowrap;font-size:max(10.5px,.92em)}
+
+/* the task that travels from Jordan's phone to Alex's map */
+.dfly{display:flex}
+
+/* done: bright green, with confetti thrown from the tick */
+.dvw.av3{background:linear-gradient(#fff 17cqw,var(--done) 0)}
+.dkc{background:var(--done-deep)}
+.cft{position:absolute;z-index:-1;left:50%;top:50%;width:100cqw;height:100cqw;margin:-50cqw 0 0 -50cqw;overflow:visible;pointer-events:none}
+.cft .c1{fill:#fff}.cft .c2{fill:var(--done-deep)}.cft .c3{fill:#22A565}.cft .c4{fill:#fff}
+.av3 .dkm~*{position:relative;z-index:1}
+.av3 .dmoney{width:fit-content;margin:.05em auto 0;padding:0 .12em;border-radius:.2em;background:var(--done)}
+.av3 .dcard.drc{box-shadow:none;padding-inline:.8em}
+
+/* two phones on a small screen */
+@media(max-width:47.99em){.duo{--dg:14px;--pw:min(calc((100vw - 46px)/2),256px)}}
+@media(max-width:30em){.duo .dwalk{gap:.1em;font-size:max(10px,.8em);letter-spacing:-.02em;white-space:nowrap}.duo .dwalk svg{width:1.1em;height:1.1em;margin-left:-.15em}.duo .dbody{padding-inline:.6em}.duo .dpp{font-size:max(10px,.76em)}}
+@media(max-width:22.5em){.duo .dwalk svg{display:none}}
+
+/* "How it works": each phone makes its move when you reach it, then rests on the finished picture */
+.shot.low{align-items:flex-end;padding:0 0 3rem}
+.step .shot.low .bg{background:#EFF3F0 url(img/map.webp) 50% 0/cover}
+.still .dsheet{transform:none}
+.still .dq3{display:none}
+.still .dq1{top:41%}
+.still .dlg b{visibility:hidden}
+.still .dmid{padding-top:1em}
+@media(max-width:60em){.shot.low{height:27.5rem;padding:0 0 1.5rem}}
+@media(max-width:41.99em){.step .shot.low{height:var(--sh);padding:0 0 1.25rem}}
+@media(max-width:20.5em),(min-width:60.01em) and (max-width:65em){.still .dlg b{visibility:visible}}
+.mo .on .dkm{animation:none}
+.mo .on .dring{animation:ping 6.4s var(--ease) 1}
+.mo .on .dclaim,.mo .on .dclaim .b1{animation-iteration-count:1}
+@keyframes ping{0%,14%{opacity:0;transform:scale(1)}14.5%{opacity:.55;transform:scale(1)}31%,100%{opacity:0;transform:scale(5)}}
+.mo .still .cft rect{opacity:0}
+@media(prefers-reduced-motion:reduce){.on *{animation:none!important}}
+
+/* very large text: the menu button stays beside the logo */
+.hdr{flex-wrap:nowrap}.hdr .brand{min-width:0;font-size:min(1.5rem,7.6vw)}.hdr .brand img{width:min(2.2rem,11.2vw)}
+
+/* the line under the animation never widens its column, so the headline keeps its size */
+.made{max-width:26rem;margin-inline:auto!important}

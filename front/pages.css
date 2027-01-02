@@ -17,3 +17,17 @@
 [id]{scroll-margin-top:1.5rem}
 /* very large text: the menu button stays beside the logo */
 .hdr{flex-wrap:nowrap}.hdr .brand{min-width:0;font-size:min(1.5rem,7.6vw)}.hdr .brand img{width:min(2.2rem,11.2vw)}
+/* How it works and Pricing */
+.how.first{padding-top:clamp(2.5rem,5vw,4rem);padding-bottom:0}
+.small{font-size:1rem;color:var(--ink2);margin-top:1.5rem}
+.rates-box{border-top:2px solid var(--ink);padding-top:1.5rem;margin-block:clamp(2.5rem,5vw,3.5rem)}
+.rates{width:100%;border-collapse:collapse;margin-top:1.25rem;font-size:clamp(1rem,1.5vw,1.1875rem);line-height:1.35}
+.rates th{text-align:left;font-weight:400;overflow-wrap:normal}
+.rates thead th{white-space:nowrap}
+.rates thead th{font-size:1rem;color:var(--ink2);padding-bottom:.5rem;vertical-align:bottom}
+.rates :is(td,thead th:not(:first-child)){text-align:right;padding-left:clamp(.5rem,2vw,2rem)}
+.rates td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rates tbody :is(th,td){border-top:1px solid var(--line);padding-block:.9rem}
+.rates b{font:600 1.15em/1.2 var(--head);letter-spacing:-.02em}
+/* very large text: the task name gets its own line */
+@media(max-width:19em){.rates,.rates :is(thead,tbody){display:block}.rates tr{display:grid;grid-template-columns:1fr 1.15fr 1.5fr;border-top:1px solid var(--line);padding-block:.7rem}.rates thead tr{border:0}.rates tr>:first-child{grid-column:1/-1}.rates tr :is(th,td){border:0!important;padding:.15rem 0!important}}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://tapvowyihbyfzvwaazox.supabase.co; form-action 'self' https://tapvowyihbyfzvwaazox.supabase.co">
+<meta name="referrer" content="strict-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ask for early access · Taskbook</title>
+<meta name="description" content="Ask to try Taskbook early in Miami. Three quick questions for University of Miami students 18 and older. No card needed.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#22523D">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://taskbook.live/early-access/">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Taskbook">
+<meta property="og:title" content="Ask for early access · Taskbook">
+<meta property="og:description" content="Ask to try Taskbook early in Miami. Three quick questions for University of Miami students 18 and older. No card needed.">
+<meta property="og:url" content="https://taskbook.live/early-access/">
+<meta property="og:image" content="https://taskbook.live/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taskbook. Students helping students with small tasks in Miami.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/front/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/front/front.css?v=3">
+<link rel="stylesheet" href="/front/pages.css?v=3">
+<link rel="stylesheet" href="/front/early.css">
+<script src="/front/menu.js" defer></script>
+<script src="/front/early.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="w hdr"><a class="brand" href="/"><img src="/front/mark.svg" width="36" height="24" alt="">Taskbook</a>
+<nav class="links" aria-label="Main"><a href="/how-it-works/">How it works</a><a href="/pricing/">Pricing</a><a href="/safety/">Safety</a><a href="/support/">Support</a></nav>
+<details class="compact"><summary aria-label="Menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></summary><div class="sheet"><nav aria-label="Mobile"><a href="/how-it-works/">How it works</a><a href="/pricing/">Pricing</a><a href="/safety/">Safety</a><a href="/support/">Support</a></nav></div></details>
+</div></header>
+<main id="main">
+<div class="page">
+<div class="top cloth"><div class="w">
+<h1>Ask for early access</h1>
+<p class="lede">Three quick questions. We’ll email you when there’s a spot for your building.</p>
+</div></div>
+<div class="edge" aria-hidden="true"></div>
+<div class="w ask">
+<div class="asked">
+<form action="https://tapvowyihbyfzvwaazox.supabase.co/functions/v1/pilot/join" method="post" id="signup" aria-label="Ask for early access">
+<div class="q">
+<label for="join-email">Your University of Miami email</label>
+<input id="join-email" name="email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" inputmode="email" spellcheck="false" maxlength="254" pattern=".+@(.+\.)?[Mm][Ii][Aa][Mm][Ii]\.[Ee][Dd][Uu]" title="Your University of Miami email. It ends in miami.edu." required>
+<p id="email-error" class="issue" hidden>Enter your University of Miami email. It ends in miami.edu.</p>
+</div>
+<fieldset class="q">
+<legend>What would you use Taskbook for?</legend>
+<div class="roles">
+<label><input type="radio" name="role" value="poster" required><span>Get help</span></label>
+<label><input type="radio" name="role" value="tasker" required><span>Earn</span></label>
+<label><input type="radio" name="role" value="both" required><span>Both</span></label>
+</div>
+<p id="role-error" class="issue" hidden>Pick one: get help, earn, or both.</p>
+</fieldset>
+<div class="q">
+<label for="join-building">Where do you live?</label>
+<div class="pick"><select id="join-building" name="building" autocomplete="off" required aria-describedby="join-building-help">
+<option value="">Choose a building</option>
+<option>Thesis</option>
+<option>Cascade</option>
+<option>Red Road Commons</option>
+<option>VOX</option>
+<option>Cloisters</option>
+<option>On campus</option>
+<option>Other</option>
+<option>Prefer not to say</option>
+</select></div>
+<p id="building-error" class="issue" hidden>Choose your building, or pick Other.</p>
+<p class="hint" id="join-building-help">Just the building, never a room number. These buildings aren’t partners of ours.</p>
+</div>
+<div class="trap" aria-hidden="true"><label for="company">Leave this empty</label><input name="company" id="company" tabindex="-1" autocomplete="off"></div>
+<button class="btn" type="submit" aria-describedby="join-note">Ask for early access</button>
+<div id="failure" class="fail" hidden tabindex="-1"><p role="alert"><b>That didn’t go through.</b> <span id="why">Please try again.</span> Or <a id="by-mail" href="mailto:support@taskbook.live?subject=Early%20access">email it to us</a> instead.</p></div>
+<p class="hint" id="join-note">By sending this, you confirm you’re 18 or older. We keep your email, your answers and the time to plan the pilot and contact you about access. To change your answers or be removed, email <a href="mailto:support@taskbook.live">support@taskbook.live</a>. <a href="/privacy/#early-access">What we keep</a></p>
+<noscript><p class="hint">With JavaScript off, our database provider may set a 30-minute security cookie when you send this.</p></noscript>
+</form>
+<div id="success" class="got" hidden tabindex="-1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24"/><path pathLength="1" d="m14.5 25 6.8 6.8L34 18.5"/></svg>
+<h2>Request received.</h2>
+<p>We’ll email you about access when there’s a spot for your building. This isn’t an account, and an invite isn’t guaranteed.</p>
+<p><a class="btn" href="/how-it-works/">See how it works</a></p></div>
+</div>
+<aside class="next" aria-labelledby="next">
+<h2 id="next">What happens next</h2>
+<ol>
+<li><b>We save your request.</b> No card, no account and nothing to pay.</li>
+<li><b>We plan building by building.</b> A task needs someone nearby to claim it, so your answer helps us choose where to start.</li>
+<li><b>You get an email if there’s a spot.</b> It starts as a small pilot, so an invite isn’t guaranteed.</li>
+</ol>
+<p>Taskbook is only for University of Miami students 18 and older for now.</p>
+</aside>
+</div>
+</div>
+</main>
+<footer><div class="w">
+ <div class="fcols">
+  <div><a class="brand" href="/"><img src="/front/mark.svg" width="36" height="24" alt="">Taskbook</a><a href="mailto:support@taskbook.live">support@taskbook.live</a><p>Taskbook LLC, Florida</p></div>
+  <nav aria-label="Product"><b>Taskbook</b><a href="/how-it-works/">How it works</a><a href="/pricing/">Pricing</a><a href="/early-access/">Early access</a></nav>
+  <nav aria-label="Help"><b>Help</b><a href="/support/">Support</a><a href="/safety/">Safety</a><a href="/support/#report">Report a problem</a></nav>
+  <nav aria-label="Policies"><b>Policies</b><a href="/refunds/">Refunds</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></nav>
+ </div>
+ <p class="fineprint">© 2027 Taskbook LLC. Taskbook is independent and is not affiliated with or endorsed by any university.</p>
+</div></footer>
+</body>
+</html>

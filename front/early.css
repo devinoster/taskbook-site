@@ -1,0 +1,49 @@
+/* Ask for early access: the form. Loaded on that page only, after front.css and pages.css. */
+.page:has(.ask) .top{padding-block:clamp(6rem,9vw,8rem) clamp(1.75rem,3vw,2.75rem)}
+.ask{display:grid;grid-template-columns:minmax(0,34rem) minmax(0,26rem);justify-content:space-between;gap:clamp(2.5rem,7vw,6.5rem);align-items:start;margin-top:clamp(2rem,4vw,3.5rem)}
+.q{margin:0 0 1.9rem;padding:0;border:0;min-width:0}
+.q>label,.q>legend{display:block;padding:0;margin-bottom:.65rem;font:600 1.1875rem/1.3 var(--head);letter-spacing:-.015em}
+.q input[type=email],.q select{display:block;width:100%;min-height:3.5rem;padding:.6rem 1.05rem;border:1.5px solid #7C8981;border-radius:.75rem;background:#fff;color:var(--ink);font:400 1.125rem/1.4 var(--body);letter-spacing:-.008em;transition:border-color .16s ease,box-shadow .16s ease}
+.q select{appearance:none;-webkit-appearance:none;padding-right:3rem;text-overflow:ellipsis;cursor:pointer}
+.pick{position:relative}
+.pick::after{content:"";position:absolute;right:1.3rem;top:50%;width:.55rem;height:.55rem;margin-top:-.5rem;border:solid var(--moss);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);pointer-events:none}
+.q :is(input[type=email],select):focus-visible{outline:none;border-color:var(--moss);box-shadow:0 0 0 3px #2f6f5540}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.roles label{position:relative;display:block;cursor:pointer}
+.roles input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.roles span{display:flex;align-items:center;justify-content:center;min-height:3.5rem;padding:.5rem .6rem;border:1.5px solid #7C8981;border-radius:.75rem;font-weight:600;font-size:1.0625rem;line-height:1.2;text-align:center;transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s var(--ease)}
+.roles input:checked+span{background:var(--moss-deep);border-color:var(--moss-deep);color:#fff}
+.roles input:focus-visible+span{outline:3px solid var(--moss);outline-offset:3px}
+.roles label:active span{transform:scale(.97)}
+.q [aria-invalid=true],.roles [aria-invalid=true]:not(:checked)+span{border-color:#A8321F}
+.issue{margin-top:.6rem;color:#A8321F;font-size:1rem;font-weight:600;line-height:1.4}
+.hint{margin-top:.65rem;color:var(--ink2);font-size:1rem;line-height:1.5}
+.hint a{color:var(--moss);overflow-wrap:anywhere}
+form .btn{width:100%;border:0;cursor:pointer}
+form .btn[aria-busy]{opacity:.75;cursor:progress}
+#join-note{margin-top:1.1rem}
+.trap{position:absolute;left:-200vw;width:1px;height:1px;overflow:hidden}
+.fail{margin-top:1.1rem;padding:1rem 1.2rem;border-radius:.75rem;background:var(--butter) url(img/butter.webp) 0 0/515px;line-height:1.45}
+.got:focus,.fail:focus{outline:none}
+.got svg{width:3.75rem;height:3.75rem;margin-bottom:1.25rem}
+.got circle{fill:var(--moss)}
+.got path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.got h2{font-size:clamp(2rem,4.4vw,2.875rem)}
+.got p{margin-top:1rem;max-width:30rem}
+.got p:last-child{margin-top:1.75rem}
+.next{border-top:2px solid var(--ink);padding-top:1.5rem}
+.next h2{font-size:1.75rem;line-height:1.12}
+.next ol{margin:1.25rem 0 0;padding:0;list-style:none;counter-reset:n}
+.next li{counter-increment:n;position:relative;padding:0 0 1.15rem 2.4rem;color:var(--ink2);font-size:1.0625rem;line-height:1.5}
+.next li::before{content:counter(n);position:absolute;left:0;top:-.1rem;color:var(--moss);font:600 1.5rem/1.2 var(--head)}
+.next li b{display:block;color:var(--ink)}
+.next>p{padding-top:1.1rem;border-top:1px solid var(--line);color:var(--ink2);font-size:1rem}
+@media(hover:hover) and (pointer:fine){.roles label:hover input:not(:checked)+span,.q :is(input[type=email],select):hover{border-color:var(--moss)}}
+@media(prefers-reduced-motion:no-preference){
+ .got:not([hidden]) svg{animation:pop .5s var(--bounce) backwards}
+ .got:not([hidden]) path{stroke-dasharray:1;animation:draw .4s .18s var(--ease) backwards}
+ @keyframes pop{from{opacity:0;transform:scale(.6)}}
+}
+@media(max-width:60em){.ask{grid-template-columns:minmax(0,34rem);justify-content:start}}
+/* very large text: one answer per line */
+@media(max-width:18em){.roles{grid-template-columns:minmax(0,1fr)}}

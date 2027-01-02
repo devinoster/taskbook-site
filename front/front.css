@@ -622,3 +622,9 @@ body:has(.demo.paused) .on *{animation-play-state:paused!important}
 @media(max-width:34em){
  .duo .dsteps span{font-size:max(10px,.66em)}.duo .dsteps span:not(.on){color:transparent}
 }
+
+/* Ask for early access, in the top bar on computers. On phones it is in the menu. */
+.links{margin-left:auto}
+.go{min-height:2.75rem;padding:.5rem 1.2rem;margin-left:.5rem;font-size:1rem;background:#ffffff21;color:var(--foil)}
+@media(hover:hover) and (pointer:fine){.go:hover{background:#ffffff38}}
+@media(max-width:60em){.go{display:none}}

@@ -16,6 +16,7 @@ b,strong{font-weight:600}
 h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:-.035em;line-height:1.02;margin:0;text-wrap:balance;overflow-wrap:break-word}
 h3{letter-spacing:-.025em}
 p{margin:0;text-wrap:pretty}
+li{text-wrap:pretty}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:.07em}
 img{display:block;max-width:100%}
 figure{margin:0}
@@ -607,7 +608,12 @@ body:has(.demo.paused) .on *{animation-play-state:paused!important}
 @keyframes stepon{0%,33%{border-color:#E1E3E2;color:var(--muted)}38%,96%{border-color:var(--moss);color:var(--moss)}100%{border-color:#E1E3E2;color:var(--muted)}}
 
 /* both halves of the book keep their rows level */
-@media(min-width:60.01em){.side .tag{min-height:3.1em}}
+@media(min-width:60.01em){
+ .two{grid-template-rows:repeat(4,auto)}
+ .side{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}
+ .side .tag{min-height:0}
+ .sums{align-self:end}
+}
 
 /* Meet in public */
 .meet{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5rem 2.5rem;align-items:center;margin-top:clamp(2rem,4vw,3rem);padding:1.4rem 1.6rem;border-radius:var(--r);background:var(--butter) url(img/butter.webp) 0 0/515px}
